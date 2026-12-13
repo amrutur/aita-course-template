@@ -1,0 +1,20 @@
+# The course environment. Rename it, and add your course's packages.
+# Students get the same file through the course's starter repository,
+# and Course -> Settings -> Python environment in the AI-TA console.
+name: mycourse
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - pip
+  - jupyterlab>=4.5,<5
+  - ipykernel
+  - ipywidgets
+  - jupyterlab-git      # the Git panel in JupyterLab
+  - numpy
+  - scipy
+  - matplotlib
+  # ... your course's packages
+  - pip:
+      - jupyterlab-aita   # the AI-TA panel
