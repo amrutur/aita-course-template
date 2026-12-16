@@ -15,12 +15,15 @@ A starting point for an instructor's repository on AI-TA. Make one private copy 
 
 ## Make your copy
 
-1. Click **Use this template → Create a new repository**.
-2. Owner: your course's GitHub organisation (or your own account). Name: `<course>-instructor`. Choose **Private**.
-3. Give your staff access in *Settings → Collaborators and teams*: co-instructors as *Admin*, TAs as *Write* (or *Read*, if they shouldn't change assignments). If your organisation has a staff team, add the team instead of each person.
-4. If the repository is in an organisation that students belong to, check that the organisation's *base permission* is *No permission*, so students can't see it.
+**With AI-TA's GitHub app** (the usual way): in the AI-TA console, open *Course → Settings → GitHub*, fill in your course's organisation and a name prefix, and press **Create the instructor repository**. AI-TA makes `<prefix>-instructor` from this template, private, and gives your staff access through two teams it keeps in step with the course. **Create the starter repository** on the same page makes the students' starter from its sister template, [aita-starter-template](https://github.com/amrutur/aita-starter-template).
 
-Everyone on the staff works in this one repository. Use branches for drafts.
+**By hand** (if your AI-TA service has no GitHub app):
+1. Click **Use this template → Create a new repository**.
+2. Owner: your course's GitHub organisation. Name: `<course>-instructor`. Choose **Private**.
+3. Give your staff access in *Settings → Collaborators and teams*: co-instructors as *Admin*, TAs as *Write* (or *Read*, if they shouldn't change assignments).
+4. Check that the organisation's *base permission* is *No permission*, so students can't see it.
+
+Everyone on the staff clones this one repository and pushes to it. Use branches for drafts. To start next year's course from this one, make a copy (tick *Template repository* in its settings and give it to AI-TA as *Instructor repository made from*), not a clone: a clone pushes back here.
 
 ## Set up your machine
 
