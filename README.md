@@ -23,7 +23,7 @@ A starting point for an instructor's repository on AI-TA. Make one private copy 
 3. Give your staff access in *Settings → Collaborators and teams*: co-instructors as *Admin*, TAs as *Write* (or *Read*, if they shouldn't change assignments).
 4. Check that the organisation's *base permission* is *No permission*, so students can't see it.
 
-Everyone on the staff clones this one repository and pushes to it. Use branches for drafts. To start next year's course from this one, make a copy (tick *Template repository* in its settings and give it to AI-TA as *Instructor repository made from*), not a clone: a clone pushes back here.
+Everyone on the staff clones this one repository and pushes to it. Use branches for drafts. To start next year's course from this one, make a copy (tick *Template repository* in its settings and give it to AI-TA under *Or make it from another template* in *Course → Settings → GitHub*), not a clone: a clone pushes back here.
 
 ## Set up your machine
 
@@ -32,11 +32,11 @@ Install Miniforge and Git, clone your copy, then (Miniforge Prompt on Windows, T
 ```bash
 conda env create -f environment.yml
 conda activate mycourse
-python -m ipykernel install --user --name mycourse --display-name "Python (mycourse)"
+python -m ipykernel install --user --name mycourse --display-name "My course"
 jupyter lab
 ```
 
-The AI-TA panel appears on the right in JupyterLab. Put the same `environment.yml` in the console under *Course → Settings → Python environment*, so released notebooks use the course kernel.
+The AI-TA panel appears on the right in JupyterLab. Released notebooks ask for the kernel named in *Course → Settings → Python environment*; AI-TA put the same name in this `environment.yml` when it made the repository. If you made it by hand, use the kernel name from the console in place of the placeholder above and in `environment.yml`.
 
 ## Write an assignment
 
