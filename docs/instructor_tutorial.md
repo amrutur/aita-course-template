@@ -1,0 +1,478 @@
+# AI-TA for instructors: a tutorial
+
+This tutorial takes you from nothing to a published lab, quiz, practice notebook and project. It is for instructors and their teaching assistants, not for people who run the AI-TA server.
+
+Your instructor repository has a copy of it in `docs/instructor_tutorial.md`, as it was when the repository was made. The latest version is in the [AI-TA course template](https://github.com/amrutur/aita-course-template/blob/main/docs/instructor_tutorial.md).
+
+**What AI-TA does.** Students work through Jupyter notebooks, with a tutor beside them that hints rather than hands out answers. When they submit, an AI grader marks each answer against your rubric. You review the marks, change any you disagree with, and release them.
+
+**The pieces you will use:**
+
+| Piece | What it is | You use it to |
+|---|---|---|
+| **The console** | AI-TA's web site, at `https://<AI-TA address>/console` | create the course, manage students, set dates, grade and release |
+| **The AI-TA panel** | a sidebar in JupyterLab (the `jupyterlab-aita` package) | write, check, preview and upload assignments; students use it to ask the tutor and submit |
+| **Your instructor repository** | a private Git repository of your own | keep your source notebooks, which contain the solutions and rubrics |
+| **The course starter repository** | a Git repository each student gets a copy of | give students the course environment and setup steps |
+
+Contents:
+1. [Before you start](#1-before-you-start)
+2. [Your course in the console](#2-your-course-in-the-console)
+3. [Set up your machine](#3-set-up-your-machine)
+4. [Your first lab, from the template](#4-your-first-lab-from-the-template)
+5. [The AI-TA notebook format](#5-the-ai-ta-notebook-format)
+6. [A quiz](#6-a-quiz)
+7. [A practice notebook](#7-a-practice-notebook)
+8. [A project](#8-a-project)
+9. [After students submit](#9-after-students-submit)
+10. [Changing a published assignment](#10-changing-a-published-assignment)
+11. [Troubleshooting](#11-troubleshooting)
+
+---
+
+## 1. Before you start
+
+You need:
+- **The AI-TA address** for your institution, for example `https://ai-ta.example.edu`. Ask your institution's AI-TA administrator. This tutorial writes it as `<AI-TA address>`.
+- **A Google account** to sign in to AI-TA. Use the address your institution knows you by.
+- **A GitHub account**, for the repositories.
+- **A computer** running Windows, macOS or Linux, with about 5 GB free for the course environment.
+
+---
+
+## 2. Your course in the console
+
+### 2.1 Join your institution
+
+1. Open `https://<AI-TA address>/console` and sign in with Google.
+2. You need to be an instructor in your institution before you can create courses:
+   - **If your institution is already on AI-TA,** ask its administrator for the *instructor join link*. Open it, sign in, and ask to join. The administrator approves you under *Institution → Instructors*.
+   - **If it isn't,** use *Register an institution* on the console home page. The platform administrator approves the institution, and you become its administrator.
+
+### 2.2 Create the course
+
+1. On the console home page, choose **+ New course**.
+2. Fill in the course name, course code, term and **topics**. The tutor reads the topics to know what the course is about, so make them specific: "probability, Kalman filters, IMU and camera sensing" helps more than "perception". The course's **handle**, its name in AI-TA addresses and the notebook panel, is made from your institution, the term and the course code: for example `iisc.2027-jan.cp260`.
+3. Open the course's **Settings** and set:
+   - **Who can join:** with a join link that you approve, or anyone with the link.
+   - **Tutor:** on. You can still turn it off for single assignments, such as quizzes.
+   - **Description and links:** students see these on the course page.
+   - **Regrade requests per question:** how many times a student may ask for a regrade of one question. The default is 1; 0 turns requests off.
+4. **Python environment** needs nothing from you. AI-TA gives the course a kernel named after the course code (such as `cp260`), shown in JupyterLab as the course name. It writes the course's `environment.yml` with that name and puts it into the starter and instructor repositories it makes (section 3.2). Change the name (*Change the kernel name*) only if the course must use an existing environment's name, and do it before making the repositories. Fields marked with a red * must be filled in.
+
+### 2.3 Add your staff and students
+
+Do this under **Members**:
+- **Teaching assistants:** *Add people → Teaching assistant*. TAs can read students' conversations with the tutor, see submissions, run the grader and answer regrade requests. Only instructors can change settings, upload assignments and release grades.
+- **Students:**
+  - *Create a join link* and share it, for example in your first announcement. Students open it, sign in, and wait for your approval under *Members*.
+  - Or use *Import a roster*: a CSV of e-mail addresses.
+  - If your course runs in an LMS (Moodle), students are added when they first open AI-TA from it. Ask your administrator to connect the LMS.
+
+---
+
+## 3. Set up your machine
+
+You write assignments in JupyterLab with the AI-TA panel. Students use the same environment, so build yours the way they will build theirs.
+
+### 3.1 Install the tools (once)
+
+You need **Git** and **Miniforge** (which provides `conda`).
+- **Windows:** download `Miniforge3-Windows-x86_64.exe` from https://conda-forge.org/download/ and run it. Use **Miniforge Prompt** from the Start menu for every command below. Install Git from https://git-scm.com.
+- **macOS:** run `xcode-select --install` in Terminal (this provides Git). Then download the Miniforge installer for your Mac from https://conda-forge.org/download/ and run it with `bash Miniforge3-*.sh`. Reopen Terminal.
+- **Linux:** install Git with your package manager, then download and run `Miniforge3-Linux-x86_64.sh` with `bash`.
+
+### 3.2 Your repositories
+
+A course has three kinds of Git repository. Your source notebooks contain the solutions, so they must never be in a repository students can read.
+
+| Repository | Who can read it | What goes in it |
+|---|---|---|
+| `<prefix>-instructor` | you and your TAs (**private**) | source notebooks with solutions and rubrics, project briefs, your own data and scripts |
+| `<prefix>-starter` | your staff; public if you choose | what every student starts with: setup steps (`README.md`), `environment.yml`, helper code, data. **No solutions** |
+| `<prefix>-<student's GitHub username>` | that student and your staff (**private**) | the student's own copy of the starter, where they do the labs |
+
+`<prefix>` is a short name you choose for the course, such as `mycourse-2027`. AI-TA makes all of them for you, from two templates it keeps up to date: the **course template** (for the instructor repository) and the **starter template**. Students never get assignments from the starter: they download each assignment from AI-TA, which strips your solutions and rubrics out.
+
+**1. Make a GitHub organisation for the course** (once). A free one is enough: on GitHub, *your profile picture → Your organizations → New organization → Free*. It keeps the course's repositories and staff in one place. In its *Settings → Member privileges*, set the *base permission* to *No permission* (members see only the repositories they are given), and turn off *Repository creation* for members.
+
+**2. Connect it to AI-TA.** In the console, open *Course → Settings → GitHub*. The section has four numbered steps.
+1. Under **1. Install and link the GitHub App**, press **Install the AI-TA app** and install it on your organisation, choosing **All repositories**. You must be an owner of the organisation. Then press **Link GitHub** and approve; this tells AI-TA your GitHub username. Ask your TAs to link theirs on the same page; AI-TA can give them access only once they have.
+2. Under **2. Course settings**, fill in the **GitHub organisation**. The **Name prefix** is filled in from the course handle (`iisc-2027-jan-cp260`); shorten it if you like, such as `cp260-2027`. Keep *AI-TA makes a private copy of the starter for each student*, and press **Save GitHub settings**.
+
+**3. Make the starter and instructor repositories.** Further down the same page:
+1. Under **3. Starter repository**, press **Create the starter repository**. AI-TA makes `<prefix>-starter` from the starter template, puts the course's name (as the README's title) and kernel into its `README.md` and `environment.yml`, marks it as a template, and makes it the course's starter. It is private unless you tick *Public*; public lets students fetch later changes to it.
+2. Under **4. Instructor repository**, press **Create the instructor repository**. AI-TA makes `<prefix>-instructor`, private, from the course template, which has the example lab, quiz, practice notebook and project brief, again with the course's names in it.
+
+If the page says AI-TA couldn't put the course's names in, the AI-TA app on your service doesn't yet have permission to write files; ask your AI-TA administrator, then press **Put the course's names in**.
+
+AI-TA also makes two teams in the organisation, `<prefix>-instructors` (admin on both repositories) and `<prefix>-tas` (write, or read if you choose so in the settings), and keeps them in step with the course: when you add or remove a TA under *Members*, AI-TA adds them to or removes them from the team. GitHub emails an invitation to anyone not yet in the organisation. If something was missed, **Sync staff** brings the teams up to date.
+
+**4. Get both onto your machine and fill in the starter.** Each repository's name on the settings page links to it on GitHub; *Code → HTTPS* there gives the address. In a terminal:
+
+```bash
+git clone https://github.com/<organisation>/<prefix>-instructor.git
+git clone https://github.com/<organisation>/<prefix>-starter.git
+```
+
+```text
+<prefix>-instructor/
+├── environment.yml      the course environment (section 3.3)
+├── examples/            lab, quiz and practice templates, and a project brief
+└── src/
+    ├── labs/            your labs: copy an example here to start one
+    ├── quizzes/
+    ├── practice/
+    └── projects/        project briefs
+
+<prefix>-starter/
+├── README.md            setup steps for students; a box at the top lists what to add
+├── environment.yml      the same course environment
+├── labs/                students put the labs they download here
+├── src/course_kit/      helper code students import (optional)
+├── tests/               tests for that code
+├── data/                small data files (optional)
+└── course-settings/     JupyterLab settings for the class (keeps notebook outputs when committing)
+```
+
+Edit the starter **before students make their copies**, because later changes don't reach copies already made: add your course's packages to `environment.yml`, add any helper code or data, and delete the box at the top of the README. Then commit and push:
+
+```bash
+cd <prefix>-starter
+git add -A
+git commit -m "Set up the starter for <course>"
+git push
+```
+
+Keep `environment.yml` the same in both repositories; section 3.3 builds the environment from it.
+
+**Clone, don't copy, for your own work; copy, don't clone, for a new course.** Everyone on the staff clones the one `<prefix>-instructor` and pushes to it; use branches for drafts. Your TAs can read the solutions, which they need for grading and for answering regrade requests.
+
+**Teaching the course again.** To start from last year's repositories instead of the templates:
+- *Instructor repository:* on GitHub, open last year's instructor repository and tick *Settings → General → Template repository*. In AI-TA, open **Or make it from another template** under *4. Instructor repository*, give it (for example `mycourse-2027/mycourse-2027-instructor`), and press *Create the instructor repository*.
+- *Starter:* open **Or use a starter you already have** under *3. Starter repository*, give last year's starter, and press **Use this repository**. Or use it on GitHub (*Use this template → Create a new repository*) to make `<prefix>-starter`, and give that.
+
+AI-TA puts the course's names only into copies of its own templates; in last year's repositories, change the kernel name in `environment.yml` and the README yourself if it has changed.
+
+Either way the new repository is a copy with its own history; nothing you push to it changes last year's. Don't start a new year from a clone of last year's repository: a clone still pushes to the old one. A private repository you copy from must be in the course's organisation.
+
+**Students' repositories.** Each student presses **Create my repository** on the course page in AI-TA, after linking their GitHub account there. AI-TA makes `<prefix>-<their GitHub username>`, a private copy of the starter, and GitHub emails them an invitation to accept. Students see only their own repository; your instructors' team can change it and your TAs' team can read it. The *Members* tab lists each student's GitHub username and repository. If you don't want AI-TA to make them, choose *Students make their own and give the link* in the GitHub settings; if students don't use Git, choose *Students don't use Git*. Setup notes for students belong in the starter's `README.md`; the course page points students to it.
+
+**Without the app** (if your AI-TA service has no GitHub app), make both repositories yourself on GitHub: open https://github.com/amrutur/aita-course-template and https://github.com/amrutur/aita-starter-template, and on each choose **Use this template → Create a new repository**, your organisation, the names `<prefix>-instructor` (**Private**) and `<prefix>-starter`. Tick *Template repository* in the starter's settings, and give your staff access in each repository's *Settings → Collaborators and teams*.
+
+### 3.3 The course environment
+
+The environment is a list of packages, in a file called `environment.yml`. AI-TA writes it for you, with the kernel name from *Course → Settings → Python environment*, and puts it in the starter and instructor repositories. Add your course's packages to the one in the starter and commit; keep the instructor repository's the same. It looks like this:
+
+```yaml
+name: mycourse-2027
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - pip
+  - jupyterlab>=4.5,<5
+  - ipykernel
+  - ipywidgets
+  - jupyterlab-git      # the Git panel in JupyterLab
+  - numpy
+  - scipy
+  - matplotlib
+  # ... your course's packages
+  - pip:
+      - jupyterlab-aita   # the AI-TA panel
+```
+
+Create the environment and register it as a Jupyter kernel (Miniforge Prompt on Windows, Terminal elsewhere):
+
+```bash
+conda env create -f environment.yml
+conda activate mycourse-2027
+python -m ipykernel install --user --name mycourse-2027 --display-name "My Course (2027)"
+```
+
+After changing the file, run `conda env update -f environment.yml --prune`.
+
+### 3.4 Start JupyterLab and check the panel
+
+```bash
+conda activate mycourse-2027
+jupyter lab
+```
+
+JupyterLab opens in your browser. Open the AI-TA panel from the right sidebar. It should show its version (`jupyterlab-aita 0.2.1` or newer). If there is no AI-TA icon, see [Troubleshooting](#11-troubleshooting).
+
+### 3.5 Tell AI-TA about the environment
+
+You set the names in **Course → Settings → Python environment** at step 2.2: the **kernel name** (the `--name` above) and the name students see. Every notebook students download asks for this kernel, so JupyterLab starts the course environment; you don't have to change your notebooks' kernels. The course page shows students a *Setting up* box with the commands to build it, pointing them to `environment.yml` in their own repository. Without a starter repository, the box offers the file for download instead; you can add packages to it under *Change the packages*.
+
+**Google Colab** (optional): only if some students run notebooks in Colab instead of on their own computers. Open *Google Colab* in the same section, tick the box and list the packages a notebook must install there. AI-TA then adds a setup cell to each notebook that does nothing outside Colab.
+
+---
+
+## 4. Your first lab, from the template
+
+### 4.1 Open the template
+
+1. Copy `examples/lab_template.ipynb` to a new name in your instructor repository, for example `src/labs/lab01-bias.ipynb`. **The file name becomes the assignment's id** (`lab01-bias`), which students see in links, so choose it now.
+2. Open it in JupyterLab and run all cells (*Run → Run All Cells*). The template is a complete small lab on accelerometer bias and noise, with simulated data. It runs with only NumPy and Matplotlib.
+3. Read it through. It shows the three kinds of question you will use most:
+   - **Q1, a written question.** The `##Ans` cell holds the rubric.
+   - **Q2, a code question with starter code.** The answer cell is a code cell starting with `## Ans`. Students get the function header, and the lines between `### BEGIN SOLUTION` and `### END SOLUTION` are replaced by `# YOUR CODE HERE`. The rubric follows in a markdown cell.
+   - **An `##End` cell** after Q2's rubric, so the "Part 2" introduction after it reaches students.
+   - **Q3, a question with its own setup.** A code cell (the histogram) sits between the question heading and its answer.
+
+[Section 5](#5-the-ai-ta-notebook-format) explains the format. The short version: a question starts with `**Q<n> (<marks>)**`, its answer region starts with `##Ans`, and the rubric is a list of `##<percent>%` parts.
+
+### 4.2 Sign in from the panel
+
+Open the AI-TA panel. Because this notebook is your own (not one downloaded from AI-TA), the panel opens in **author mode**:
+1. Type the AI-TA address if it asks, and choose **Sign in**. A browser tab opens. Sign in with Google there, then come back.
+2. Choose your **Course**. The list shows only the courses you teach.
+
+If the panel says you teach no course, check that you created the course (section 2.2) with the same Google account.
+
+### 4.3 Make it yours
+
+Replace the template's questions with your own, keeping the structure. The panel's **Assistant** section can help:
+- **Draft after this cell.** Select a cell and describe what you want, for example: *"A 5-mark question asking students to estimate the gyroscope bias from the same recording, with a rubric that gives partial credit for the right method."* The draft takes up to a minute. It appears in the panel, written in the notebook's own format. Read it, then **Insert** it or **Discard** it. Nothing changes in your notebook until you insert.
+- **Check rubric.** With a cell selected inside a question, it reviews that question; outside any question, every question. It points out ambiguous wording, model answers with mistakes, partial answers your rubric doesn't cover, and rubric parts an AI grader can't apply (for example "neat plots" without saying what neat means).
+
+Both are billed to your course as authoring use. Check every draft yourself: you are responsible for the model answers.
+
+### 4.4 Check and preview
+
+In the panel's **Assignment** section:
+1. **Check** shows how AI-TA reads the notebook: the format, each question with its marks and number of rubric parts, the total, and warnings. It also says whether an assignment with this id already exists; uploading would then replace it.
+2. **Preview as student** builds the notebook exactly as students will download it and opens it beside yours, as `lab01-bias-student-preview.ipynb`. **Always look through the preview before uploading.** Check that:
+   - every question and every setup cell students need is there;
+   - each answer cell is empty apart from `##Ans` and any starter code you gave;
+   - no solution or rubric is visible.
+
+   Don't upload the preview file itself.
+
+### 4.5 Upload and publish
+
+Choose **Upload**, then confirm:
+- **Assignment id** and **Title.**
+- **Kind:** *lab* (tutor on, graded). You set the kind when you first upload an assignment; change it later in the console.
+- **Opens:** empty means as soon as it is published. Before this time, students see the assignment listed but can't open it.
+- **Due:** in your time zone. Empty means no due date.
+- **Publish now:** leave it unticked to upload a draft that only staff can see.
+
+After the first upload, the notebook remembers the course and id, so the next upload needs no choices.
+
+Then, in the console, open the assignment's **Settings** tab for what the panel doesn't set:
+- **Late work:** accept it and mark it late, refuse it, or take a penalty per day late with a cut-off.
+- **Extensions:** a different due date for one student.
+- **Tutor:** on or off for this assignment.
+
+### 4.6 Try it as a student
+
+1. In the console, open the course page and the lab, and choose *Download the notebook*. Open it in JupyterLab. The panel is now in **student mode**.
+2. Ask the tutor about a question. Check that it hints rather than gives the answer away.
+3. Answer a question or two and press **Submit**.
+
+A submission by staff is marked as a **staff test**. You can grade it to see how the grader treats your rubric, but it is never released, never sent to an LMS and never counted with the students'.
+
+---
+
+## 5. The AI-TA notebook format
+
+AI-TA reads three formats: its own (described here), **nbgrader** and **Otter-Grader**. Use AI-TA's own format unless you already have nbgrader or Otter notebooks (section 5.4).
+
+### 5.1 The rules
+
+**Questions.** A question starts with a markdown cell whose **first line** is the number and marks, in bold, with the marks **inside** the bold. The question text follows on the next lines of the same cell:
+
+```markdown
+**Q3 (5)**
+Explain why the bias estimate gets better with longer recordings, and when it stops getting better.
+```
+
+- Number questions 1, 2, 3, … Each number may be used only once. Use whole numbers: `**Q3a**` is read as question 3.
+- Marks may be decimal: `**Q2 (2.5)**`.
+- `**Q3** (5)` puts the marks outside the bold. AI-TA then gives the question the default of 10 marks. *Check* warns about this.
+- The heading line must have text after it. A cell containing only `**Q3 (5)**` is not read as a question (*Check* warns).
+
+**Answers.** The answer region starts with a cell whose first line is `##Ans`:
+- **Written answer:** a markdown cell starting with `##Ans`, followed by the rubric.
+- **Code answer:** a code cell whose first line is `## Ans` (a Python comment), followed by your solution code. Put the rubric in the next markdown cell.
+- **Starter code:** in a code answer, wrap only your solution lines in `### BEGIN SOLUTION` and `### END SOLUTION`. Students get the rest of the cell, with `# YOUR CODE HERE` in place of each wrapped block, plus `raise NotImplementedError()` when the block is indented (so a function body still runs). An unchanged starter cell counts as a blank answer. These are the same markers nbgrader uses.
+
+  ```python
+  ## Ans
+  def estimate_bias(acc, g=9.81):
+      ### BEGIN SOLUTION
+      expected = np.array([0.0, 0.0, g])
+      return acc.mean(axis=0) - expected
+      ### END SOLUTION
+
+  print(estimate_bias(acc))
+  ```
+
+- **Where an answer ends:** at the next question heading. To end it earlier, add a markdown cell containing only `##End`. The cells after it are shown to students: an introduction to the next part, or closing remarks after the last question. The `##End` cell itself is removed.
+- `##Ans` counts only at the start of a line, so you can write "answer in the `##Ans` cell" in your instructions.
+
+**Rubrics.** A rubric is a list of parts. Each part starts with `##<percent>%` and says what earns that share of the marks:
+
+```markdown
+##Ans
+##40% Names the three translations and three rotations.
+##60% Explains that a rigid body has no internal degrees of freedom. Naming only "position and orientation" earns half of this part.
+```
+
+- The percentages must add up to exactly 100, or the upload is refused.
+- The grader sees only the parts. Text before the first part is ignored, and so is solution code in a code cell before the rubric. So put the facts the grader needs **inside** the parts: the key result, the expected numbers, the accepted alternatives.
+- Without any `##<percent>%` parts, the whole answer region is the rubric, worth 100%.
+
+**What makes a good rubric:**
+- Each part can be judged on its own: "states the Nyquist frequency is 50 Hz", not "understands sampling".
+- Say what partial credit looks like: "the right method with an arithmetic slip earns half of this part".
+- Name common mistakes the grader should catch.
+- Don't ask for things the grader can't see. It sees the student's answer cells and their text outputs and images, not their screen or their files.
+
+### 5.2 How AI-TA divides a notebook
+
+AI-TA reads a notebook from top to bottom and gives every cell a role:
+
+```text
+# Lab title, instructions      ┐  preamble: students see it, read-only
+import numpy …                 ┘
+**Q1 (4)** question text       ┐  question 1: students see it, read-only
+(figures, setup code …)        ┘
+##Ans + rubric                 ┐  answer 1: removed; students get an empty
+(solution cells …)             ┘  ##Ans cell here (or your starter code)
+##End                          ┐  optional: ends answer 1 early; the cells
+Part 2 introduction …          ┘  after it are shown to students
+**Q2 (6)** question text       ┐  question 2 …
+…
+```
+
+- A question's region runs from its heading to its `##Ans`. Put any setup cells a question needs (data loading, a plot, a helper function) **after the heading and before `##Ans`**. Students see and run them, but can't edit them.
+- An answer region runs from `##Ans` to the **next question heading**, or to an `##End` cell. Everything in it is removed from the students' notebook, except code cells with starter code.
+- Students get the answer region's first cell back, emptied to its `##Ans` line: a code cell when your answer started with a code cell, otherwise a markdown cell. They can add more cells below it, and those count as part of their answer.
+
+### 5.3 What *Check* warns about
+
+| Warning | What it means | Do this |
+|---|---|---|
+| *Q1: 2 cell(s) after its rubric … are hidden from students* | Markdown or code cells follow the rubric inside an answer. If they are a model answer or solution notes, that's fine. If they introduce the next question or close the notebook, students won't see them | Put an `##End` cell before them |
+| *The cell "…" has ##Ans but follows no question* | An `##Ans` cell outside any answer region, so students would see it | Put it straight after a question, or remove `##Ans` |
+| *A cell holds only the heading **Q2…*** | The question text must follow the heading in the same cell | Add the text on the next line |
+| *Q2: the marks are outside the bold* | `**Q2** (3)` counts as 10 marks | Write `**Q2 (3)**` |
+| *Question 2 has no model answer / rubric* | The tutor and grader have only the question to go on | Add an `##Ans` cell with a rubric |
+
+The same warnings appear when you upload from the console. *Preview as student* is still the final check.
+
+### 5.4 nbgrader and Otter notebooks
+
+If you already have notebooks in **nbgrader** (cell metadata from the nbgrader toolbar) or **Otter-Grader** (`# BEGIN QUESTION` raw cells), you can upload them as they are. *Check* shows the format it found. *Draft after this cell* writes new questions in the notebook's own format.
+
+As in nbgrader, code outside `### BEGIN SOLUTION`/`### END SOLUTION` in a solution cell stays as starter code, and a markdown solution cell becomes `YOUR ANSWER HERE`. One difference from running nbgrader yourself:
+- AI-TA doesn't run the tests. The AI grader marks against your solution, so end a written solution with a short "Marking:" list of what earns the points.
+
+### 5.5 Images, data and media
+
+- **Images** pasted into markdown cells (as attachments) are kept with the assignment, shown to students, and given to the tutor.
+- **Data files:** small files can go in the starter repository's `data/`. For anything else, have a setup cell download them from a stable URL. AI-TA doesn't deliver data files with the notebook.
+- **Students' own media.** Students can attach phone photos, short videos and point clouds (PLY or PCD) when they ask the tutor. Your institution sets the size limits.
+
+---
+
+## 6. A quiz
+
+Start from `examples/quiz_template.ipynb`, copied into `src/quizzes/`. It has a multiple-choice question with a reason, a short numerical question and a short code question.
+
+The differences from a lab:
+- **Upload it with Kind = *quiz*.** That turns the tutor off for it: students who ask get "The tutor is off for this quiz".
+- **Set Opens and Due tightly,** for example the start of the class plus 40 minutes. Before *Opens*, students can't download it. Use *Late work → Refuse it* if late submissions shouldn't count.
+- **Multiple choice:** ask for the letter and a one-line reason. Give the letter and the reason separate rubric parts, so a lucky guess earns only part of the marks.
+- **Invigilate.** Turning the tutor off only stops AI-TA's tutor. It doesn't stop students using other AI tools or the internet. A quiz that must be done without them needs a supervised room or a locked-down machine.
+- **Keep it short.** The grader marks each question independently, so many small questions grade as reliably as a few big ones.
+
+---
+
+## 7. A practice notebook
+
+Start from `examples/practice_template.ipynb`, copied into `src/practice/`. Upload it with **Kind = *practice***:
+- The tutor is on.
+- Students can submit to see where they are, but practice is **never graded**: there is no grade column and nothing goes to the LMS.
+- Use practice notebooks for warm-ups before a lab, revision before a quiz, or extra exercises for students who want them.
+
+Write rubrics anyway. The tutor uses them to judge how close a student's answer is when it gives hints.
+
+---
+
+## 8. A project
+
+A project is open-ended work with no notebook. Students hand in a **GitHub repository** (code, a README and an outputs folder) and a **PDF write-up**. You mark it part by part.
+
+Start from `examples/project_template.md`, copied into `src/projects/`:
+1. In the console, open **Course → Assignments → New project**.
+2. Fill in the assignment id, the title and the **Brief**, which is markdown. Students see the brief, and the tutor uses it to know what is in scope.
+3. Under **Parts it is marked on**, give each part a title, its points, and *What you look for*. Students see this, and the AI review is written against it. The template uses four parts: data and method, code and results, improvement, and write-up.
+4. Create the project, then set the dates and late rule on its **Settings** tab.
+
+When a student submits, AI-TA records the commit their branch points to at that moment, so pushes after submitting don't change what you mark. Students can submit again until the due date.
+
+**Private student repositories.** AI-TA can read them only if the platform administrator has given it a GitHub token for your course's GitHub organisation. Ask before telling students to use private repositories. Otherwise, students must submit public ones.
+
+**Marking a project:**
+1. On the project's **Submissions**, choose **Draft AI reviews**. For each submission, the AI reads the brief, the parts, the PDF and the repository, and writes comments per part plus notes for staff (claims to check, results the code doesn't seem to produce, signs of copying). **The AI never gives marks,** and students never see the drafts.
+2. Open each submission, read the work and the draft, and enter **marks and feedback for every part**.
+3. **Release grades** when everyone is marked.
+
+The submissions list flags a repository that more than one student submitted.
+
+---
+
+## 9. After students submit
+
+All of this is in the console, under the assignment's **Submissions** tab:
+1. **Grade new submissions.** The AI grader marks every question of every new submission against your rubric. Progress shows as it goes. A blank answer scores 0 without calling the model.
+2. **Review.** Open a submission to see each answer with the AI's marks and feedback.
+   - **Change the marks** on any question and give a reason. The AI's result stays beside your change, and **Back to the AI grade** undoes it.
+   - **Regrade this answer** reruns the AI on one question, for example after you improve its rubric. Your own changes elsewhere are kept.
+   - Every change is recorded in the submission's history.
+3. **Accept N AI grades** marks the rest as reviewed. Submissions with grading errors are left out and listed.
+4. **Release grades.** Students see their marks and feedback only after release: on the course page, in the panel, and in the LMS gradebook if one is connected. A change after release shows as *changed since release* and reaches students at the next release.
+5. **Regrade requests.** After release, students can ask for a regrade of a question, with a reason. Waiting requests appear on the course's **Regrades** tab. Accept one with new marks, or decline it with a note.
+
+You can read students' conversations with the tutor on the assignment's **Conversations** tab. They show where students got stuck, which is often the best guide to what to explain in the next class.
+
+---
+
+## 10. Changing a published assignment
+
+- **Upload again from the panel** to replace an assignment. Its dates, extensions and late rule stay.
+- Students who already downloaded the notebook keep their copy. So after students have started:
+  - fix typos and unclear wording freely, and announce the change;
+  - don't renumber questions, add or remove questions, or change marks unless you must. If you do, post an announcement telling students to download the notebook again and move their answers across.
+- **Rubric fixes after submissions:** upload the improved rubric, then **Regrade this answer**, or regrade all, for the affected question. Changes you made by hand are kept unless you choose to replace them.
+
+### Deleting an assignment or a course
+
+- **An assignment or project:** **Delete** on *Course → Assignments*. This works only while no student has submitted it or asked the tutor about it; your own test submissions go with it. Once students have worked on it, **Close** it instead.
+- **A course:** *Delete…* under the course's card on your home page (or the end of *Course → Settings*), typing the course handle to confirm. Students and TAs lose it at once. For 30 days it is listed under *Deleted courses* on your home page, with **Restore**; after that it is erased, with its submissions, grades and conversations. A course with no students and no assignments (one made by mistake) is erased at once. Your GitHub repositories are not touched.
+- **People:** **Remove** on *Course → Members*. A student can also leave the course themselves, or cancel a request to join.
+
+---
+
+## 11. Troubleshooting
+
+| Problem | What to do |
+|---|---|
+| No AI-TA icon in JupyterLab | Check that you started JupyterLab from the course environment (`conda activate …` first). Run `pip show jupyterlab-aita` there; if it's missing, `pip install jupyterlab-aita`, then restart JupyterLab |
+| The panel shows student mode for my own notebook | The notebook has an AI-TA stamp: it's a downloaded copy or a student preview. Work on your source notebook |
+| "You don't teach any course" | Sign in to the console with the same Google account and check that you are the course's instructor |
+| *Check* finds no questions | Headings must be `**Q1 (4)**` on the first line of a markdown cell, with the question text below; answers must start with `##Ans` |
+| "Rubric component percentages add up to …" | The `##<percent>%` parts of one answer must add up to 100 |
+| A cell is missing from the student preview | It is in an answer region (section 5.2). Put an `##End` cell before it, or move it below the next question's heading |
+| The starter code is missing from the student preview | Only lines between `### BEGIN SOLUTION` and `### END SOLUTION` are removed. Without those markers, the whole answer cell is emptied |
+| A draft looks wrong or takes too long | Discard it and make the instruction more specific: the topic, the marks, the kind of answer. Drafts can take up to a minute |
+| Students' notebooks open with the wrong kernel | Set *Course → Settings → Python environment* (section 3.5); downloads after that use it |
+| A student's project repository is refused | The message says what to fix: the link, the branch, or a missing outputs folder. For a private repository, see section 8 |
+
+For anything else, contact your institution's AI-TA administrator.
