@@ -4,7 +4,7 @@ A starting point for an instructor's repository on AI-TA. Make one private copy 
 
 ```text
 <course>-instructor/
-├── environment.yml   the course's Python environment
+├── docs/             the AI-TA instructor tutorial
 ├── examples/         templates to copy: a lab, a quiz, practice and a project brief
 └── src/
     ├── labs/         your labs
@@ -27,16 +27,18 @@ Everyone on the staff clones this one repository and pushes to it. Use branches 
 
 ## Set up your machine
 
-Install Miniforge and Git, clone your copy, then (Miniforge Prompt on Windows, Terminal elsewhere):
+The course has one environment, defined in the course's **starter** repository (`<prefix>-starter`), which every student copies. Build yours from it too, so you work in exactly what students have. Install Miniforge and Git, clone both repositories side by side, then (Miniforge Prompt on Windows, Terminal elsewhere):
 
 ```bash
+cd <prefix>-starter
 conda env create -f environment.yml
 conda activate mycourse
 python -m ipykernel install --user --name mycourse --display-name "My course"
+cd ../<prefix>-instructor
 jupyter lab
 ```
 
-The AI-TA panel appears on the right in JupyterLab. Released notebooks ask for the kernel named in *Course → Settings → Python environment*; AI-TA put the same name in this `environment.yml` when it made the repository. If you made it by hand, use the kernel name from the console in place of the placeholder above and in `environment.yml`.
+Add the course's packages to the starter's `environment.yml` and push; then `conda env update -f environment.yml --prune` in the starter brings your environment up to date. The AI-TA panel appears on the right in JupyterLab. Released notebooks ask for the kernel named in *Course → Settings → Python environment*; AI-TA put the same name in this README and in the starter when it made the repositories. If you made them by hand, use the kernel name from the console in place of the placeholder above.
 
 ## Write an assignment
 
