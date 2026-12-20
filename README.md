@@ -47,4 +47,4 @@ The AI-TA panel appears on the right in JupyterLab. Released notebooks ask for t
 
 Projects have no notebook: copy `examples/project_template.md` into `src/projects/` and enter the brief and parts in the console.
 
-The full guide is the AI-TA instructor tutorial. The examples are updated as AI-TA changes; compare yours with the template's `examples/` when a new format feature appears.
+The full guide is the AI-TA instructor tutorial, in [`docs/instructor_tutorial.md`](docs/instructor_tutorial.md) (the [latest version](https://github.com/amrutur/aita-course-template/blob/main/docs/instructor_tutorial.md) is in the template). The examples are updated as AI-TA changes; compare yours with the template's `examples/` when a new format feature appears.
