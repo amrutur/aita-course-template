@@ -58,7 +58,7 @@ You need:
    - **Tutor:** on. You can still turn it off for single assignments, such as quizzes.
    - **Description and links:** students see these on the course page.
    - **Regrade requests per question:** how many times a student may ask for a regrade of one question. The default is 1; 0 turns requests off.
-4. **Python environment** needs nothing from you. AI-TA gives the course a kernel named after the course code (such as `cp260`), shown in JupyterLab as the course name. It writes the course's `environment.yml` with that name and puts it into the starter and instructor repositories it makes (section 3.2). Change the name (*Change the kernel name*) only if the course must use an existing environment's name, and do it before making the repositories. Fields marked with a red * must be filled in.
+4. **Python environment** needs nothing from you. AI-TA gives the course a kernel named after the course code (such as `cp260`), shown in JupyterLab as the course name. It writes the course's `environment.yml` with that name into the starter repository it makes, and the name into the README of both repositories (section 3.2). Change the name (*Change the kernel name*) only if the course must use an existing environment's name, and do it before making the repositories. Fields marked with a red * must be filled in.
 
 ### 2.3 Add your staff and students
 
@@ -117,7 +117,6 @@ git clone https://github.com/<organisation>/<prefix>-starter.git
 
 ```text
 <prefix>-instructor/
-├── environment.yml      the course environment (section 3.3)
 ├── docs/                this tutorial
 ├── examples/            lab, quiz and practice templates, and a project brief
 └── src/
@@ -128,7 +127,7 @@ git clone https://github.com/<organisation>/<prefix>-starter.git
 
 <prefix>-starter/
 ├── README.md            setup steps for students; a box at the top lists what to add
-├── environment.yml      the same course environment
+├── environment.yml      the course environment, the only one (section 3.3)
 ├── labs/                students put the labs they download here
 ├── src/course_kit/      helper code students import (optional)
 ├── tests/               tests for that code
@@ -145,7 +144,7 @@ git commit -m "Set up the starter for <course>"
 git push
 ```
 
-Keep `environment.yml` the same in both repositories; section 3.3 builds the environment from it.
+The starter's `environment.yml` is the course's only environment file: you, your TAs and your students all build from it (section 3.3).
 
 **Clone, don't copy, for your own work; copy, don't clone, for a new course.** Everyone on the staff clones the one `<prefix>-instructor` and pushes to it; use branches for drafts. Your TAs can read the solutions, which they need for grading and for answering regrade requests.
 
@@ -153,7 +152,7 @@ Keep `environment.yml` the same in both repositories; section 3.3 builds the env
 - *Instructor repository:* on GitHub, open last year's instructor repository and tick *Settings → General → Template repository*. In AI-TA, open **Or make it from another template** under *4. Instructor repository*, give it (for example `mycourse-2027/mycourse-2027-instructor`), and press *Create the instructor repository*.
 - *Starter:* open **Or use a starter you already have** under *3. Starter repository*, give last year's starter, and press **Use this repository**. Or use it on GitHub (*Use this template → Create a new repository*) to make `<prefix>-starter`, and give that.
 
-AI-TA puts the course's names only into copies of its own templates; in last year's repositories, change the kernel name in `environment.yml` and the README yourself if it has changed.
+AI-TA puts the course's names only into copies of its own templates; in last year's repositories, change the kernel name in the starter's `environment.yml` and in the READMEs yourself if it has changed. An instructor repository from before 2026-12-20 may still have its own `environment.yml`; delete it and use the starter's.
 
 Either way the new repository is a copy with its own history; nothing you push to it changes last year's. Don't start a new year from a clone of last year's repository: a clone still pushes to the old one. A private repository you copy from must be in the course's organisation.
 
@@ -163,7 +162,7 @@ Either way the new repository is a copy with its own history; nothing you push t
 
 ### 3.3 The course environment
 
-The environment is a list of packages, in a file called `environment.yml`. AI-TA writes it for you, with the kernel name from *Course → Settings → Python environment*, and puts it in the starter and instructor repositories. Add your course's packages to the one in the starter and commit; keep the instructor repository's the same. It looks like this:
+The environment is a list of packages, in a file called `environment.yml`. The course has one, in the **starter** repository: AI-TA writes it there with the kernel name from *Course → Settings → Python environment*. Students build their environment from their copy of the starter, and you build yours from your clone of it, so you work in exactly what they have. Add your course's packages to it, commit and push. It looks like this:
 
 ```yaml
 name: mycourse-2027
@@ -185,20 +184,22 @@ dependencies:
       - jupyterlab-aita   # the AI-TA panel
 ```
 
-Create the environment and register it as a Jupyter kernel (Miniforge Prompt on Windows, Terminal elsewhere):
+Create the environment from the starter and register it as a Jupyter kernel (Miniforge Prompt on Windows, Terminal elsewhere):
 
 ```bash
+cd <prefix>-starter
 conda env create -f environment.yml
 conda activate mycourse-2027
 python -m ipykernel install --user --name mycourse-2027 --display-name "My Course (2027)"
 ```
 
-After changing the file, run `conda env update -f environment.yml --prune`.
+After changing the file, run `conda env update -f environment.yml --prune` in the starter's folder. Your TAs pull the starter and run the same command.
 
 ### 3.4 Start JupyterLab and check the panel
 
 ```bash
 conda activate mycourse-2027
+cd <prefix>-instructor
 jupyter lab
 ```
 
