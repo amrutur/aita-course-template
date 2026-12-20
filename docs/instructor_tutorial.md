@@ -118,6 +118,7 @@ git clone https://github.com/<organisation>/<prefix>-starter.git
 ```text
 <prefix>-instructor/
 ├── environment.yml      the course environment (section 3.3)
+├── docs/                this tutorial
 ├── examples/            lab, quiz and practice templates, and a project brief
 └── src/
     ├── labs/            your labs: copy an example here to start one
