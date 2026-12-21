@@ -11,7 +11,7 @@ Your instructor repository has a copy of it in `docs/instructor_tutorial.md`, as
 | Piece | What it is | You use it to |
 |---|---|---|
 | **The console** | AI-TA's web site, at `https://<AI-TA address>/console` | create the course, manage students, set dates, grade and release |
-| **The AI-TA panel** | a sidebar in JupyterLab (the `jupyterlab-aita` package) | write, check, preview and upload assignments; students use it to ask the tutor and submit |
+| **The AI-TA panel** | a sidebar in JupyterLab (the `jupyterlab-aita` package); in VS Code and Colab, the same panel inside the notebook (`import aita; aita.panel()`) | write, check, preview and upload assignments; students use it to ask the tutor and submit |
 | **Your instructor repository** | a private Git repository of your own | keep your source notebooks, which contain the solutions and rubrics |
 | **The course starter repository** | a Git repository each student gets a copy of | give students the course environment and setup steps |
 
@@ -26,7 +26,9 @@ Contents:
 8. [A project](#8-a-project)
 9. [After students submit](#9-after-students-submit)
 10. [Changing a published assignment](#10-changing-a-published-assignment)
-11. [Troubleshooting](#11-troubleshooting)
+11. [In-class polls](#11-in-class-polls)
+12. [Course materials](#12-course-materials)
+13. [Troubleshooting](#13-troubleshooting)
 
 ---
 
@@ -65,7 +67,8 @@ You need:
 Do this under **Members**:
 - **Teaching assistants:** *Add people → Teaching assistant*. TAs can read students' conversations with the tutor, see submissions, run the grader and answer regrade requests. Only instructors can change settings, upload assignments and release grades.
 - **Students:**
-  - *Create a join link* and share it, for example in your first announcement. Students open it, sign in, and wait for your approval under *Members*.
+  - *Create a join link* and share it, for example in your first announcement. Students open it, sign in with their Google account, give their full name, and wait for your approval under *Members*.
+  - To get each student's institutional ID number and institutional e-mail too, set them under *Settings → When students join, ask for*: optional, required or not asked. You can give your institution's e-mail domain (`iisc.ac.in`) so addresses elsewhere are refused. AI-TA doesn't check that the address belongs to the student. Students who joined earlier are asked for anything required when they next open the course page.
   - Or use *Import a roster*: a CSV of e-mail addresses.
   - If your course runs in an LMS (Moodle), students are added when they first open AI-TA from it. Ask your administrator to connect the LMS.
 
@@ -114,6 +117,8 @@ AI-TA also makes two teams in the organisation, `<prefix>-instructors` (admin on
 git clone https://github.com/<organisation>/<prefix>-instructor.git
 git clone https://github.com/<organisation>/<prefix>-starter.git
 ```
+
+If you use the GitHub CLI, run `gh auth setup-git` once first so Git signs in with the same account as `gh`. Otherwise Git may use a GitHub login your computer saved earlier for another account, and say *repository not found* (see section 13).
 
 ```text
 <prefix>-instructor/
@@ -203,7 +208,7 @@ cd <prefix>-instructor
 jupyter lab
 ```
 
-JupyterLab opens in your browser. Open the AI-TA panel from the right sidebar. It should show its version (`jupyterlab-aita 0.2.1` or newer). If there is no AI-TA icon, see [Troubleshooting](#11-troubleshooting).
+JupyterLab opens in your browser. Open the AI-TA panel from the right sidebar. It should show its version (`jupyterlab-aita 0.2.1` or newer). If there is no AI-TA icon, see [Troubleshooting](#13-troubleshooting).
 
 ### 3.5 Tell AI-TA about the environment
 
@@ -226,6 +231,20 @@ You set the names in **Course → Settings → Python environment** at step 2.2:
    - **Q3, a question with its own setup.** A code cell (the histogram) sits between the question heading and its answer.
 
 [Section 5](#5-the-ai-ta-notebook-format) explains the format. The short version: a question starts with `**Q<n> (<marks>)**`, its answer region starts with `##Ans`, and the rubric is a list of `##<percent>%` parts.
+
+**In VS Code (or Colab).** Choose the course kernel for the notebook, then add a code cell at the top and run it:
+
+```python
+import aita
+aita.panel()
+```
+
+The panel appears under the cell, with the same sections as in JupyterLab: *Assignment* (Check, Preview as student, Upload) and *Assistant*. It reads the **saved** notebook, so save (Ctrl+S, or Cmd+S) before each action; it reminds you when the file is older than your last run. Three things differ from JupyterLab, because VS Code doesn't let the kernel change the open notebook:
+- **Preview as student** saves the student version next to your notebook, as `lab01-bias.student-preview.ipynb`; open it to look through it. In Colab it is downloaded.
+- **The assistant's drafts** are shown in the panel with a **Copy** button for each cell. Add a cell of the type shown and paste. *Draft* puts its draft after the cell number you give (empty: at the end), and *Check rubric* reviews the question you choose in the list.
+- **Upload** shows what it will do (new or replacing, draft or published) and waits for **Upload now**.
+
+Delete the `aita.panel()` cell before you upload: a cell outside any question goes to students as it is. (If your students work in VS Code or Colab, keeping it gives them the tutor panel at the top of the notebook, which is harmless in JupyterLab too.)
 
 ### 4.2 Sign in from the panel
 
@@ -442,6 +461,8 @@ All of this is in the console, under the assignment's **Submissions** tab:
 4. **Release grades.** Students see their marks and feedback only after release: on the course page, in the panel, and in the LMS gradebook if one is connected. A change after release shows as *changed since release* and reaches students at the next release.
 5. **Regrade requests.** After release, students can ask for a regrade of a question, with a reason. Waiting requests appear on the course's **Regrades** tab. Accept one with new marks, or decline it with a note.
 
+The course's **Dashboard** tab (instructors and TAs) shows the whole course at once: how many students, each assignment's submitted, graded and released counts with the average and median marks, who has missed work after its due date, how much students use the tutor, and the course's AI use this month. Its **Gradebook** has one row per student, with their ID number and e-mails; a grey mark isn't released yet. **Download CSV** gives the same table for a spreadsheet or your institution's records.
+
 You can read students' conversations with the tutor on the assignment's **Conversations** tab. They show where students got stuck, which is often the best guide to what to explain in the next class.
 
 ---
@@ -462,12 +483,71 @@ You can read students' conversations with the tutor on the assignment's **Conver
 
 ---
 
-## 11. Troubleshooting
+## 11. In-class polls
+
+A poll is a few short questions you show in a lecture. Students scan a QR code on the screen and answer on their phones. You see the answers come in, and you can show the class how it answered. It tells you who was there, who took part, and which ideas need another pass.
+
+**Before class.** On the course's **Polls** tab, choose **New poll**. Give it a title and add questions:
+- **One answer** or **Several answers**: one option per line. Start the right option (or options) with `*`, or mark none to ask for opinions.
+- **Short text**: students write a sentence.
+- **Scale 1–5**: for example "How is the pace?"
+- A **topic** (optional) on a question with a right answer: the dashboard counts right answers per topic, so you can see which ideas the class hasn't got yet.
+- **Anonymous** keeps the answers without names. AI-TA still records that the student answered, so it counts as taking part.
+
+**Draft questions with the AI** writes a few questions from a sentence about the lecture. Check and edit them: they are a starting point.
+
+**In class.** Choose **Start in class** (or **Save and start in class**). The presenter page shows:
+- a QR code, the poll's code (five letters) and a 4-digit number that **changes every 30 seconds**. Students who scan the code, or type the code and the number at the address shown, check in. Because the number changes, a photo of the screen sent to a friend stops working within a minute or two. Once checked in, a student doesn't need the number again for that poll.
+- how many students have checked in.
+
+Then, for each question:
+1. **Show the first question** (or **Next question**, or **Show** beside any question). It appears on every phone. The options are on the screen, but the chart stays hidden until you show it, so early answers don't sway the rest.
+2. Watch the number of answers. Students can change a named answer until you close the question.
+3. **Close answers**, then **Show the answers**: the chart (with the right option ticked) appears on the screen and on the phones.
+4. For a short-text question, **Summarise** groups the answers into a few themes with counts. It is one AI call, counted in the course's AI use.
+
+**Ask a question now** adds a question on the spot and shows it at once. **Full screen** fills the projector. **End the poll** closes it; starting another poll also ends the one that's running.
+
+Students need a phone with a connection, signed in to AI-TA with the account they joined the course with. Staff who open the link see what students see, but their answers aren't taken.
+
+**After class.** The session is listed under **Past sessions**. Its page shows each question's answers and how many got it right, the themes, and who checked in and what they answered. **Download CSV** gives the same per student. The **Dashboard** adds each student's polls attended and questions answered to the gradebook (and its CSV), and right answers per topic across all polls.
+
+---
+
+## 12. Course materials
+
+The **Materials** tab links your course notes, slides and readings in Google Drive to the course. The files stay in Drive, where you keep editing them. AI-TA reads their text so that the tutor can draw on it and point students to the right page ("see p. 12 of kalman.pdf"), and students find them in one place.
+
+**Link a folder.**
+1. In Google Drive, share the folder with the address shown on the Materials tab (it ends in `iam.gserviceaccount.com`) as a **Viewer**. AI-TA never changes anything in Drive.
+2. Open the folder in Drive, copy the address from the browser, and paste it into **Folder link**.
+3. Choose **Who sees these files**: *Students and staff*, or *Staff only*, and whether **the tutor may use these files**.
+4. **Link folder**. AI-TA reads the folder, subfolders included, and lists each file as it goes.
+
+AI-TA reads PDFs, PowerPoint, Word, Google Docs and Google Slides, and plain text files. Other files (videos, images) are listed so students can open them, but the tutor doesn't use them yet. A scanned PDF with no text in it shows *No text*.
+
+**Who sees what.** Each file has its own settings, which start from the folder's:
+- **Who sees it**: students see *Students and staff* files on their Materials tab. *Staff only* files are listed for you and your TAs.
+- **Tutor**: whether the tutor may draw on the file. This is separate from who sees it: a staff-only file with the tutor on can still be quoted to students in short passages. Turn the tutor off for anything students must not see, such as solutions.
+
+**For every file** and **Apply** under a folder set both for all its files at once.
+
+**Students open the files in Drive**, so Drive decides whether they may. Share the folder with the class too (for example, *Anyone in your institution with the link*), or students will see Drive's *You need access* page.
+
+**Keeping it up to date.** Add, change or remove files in Drive as usual. AI-TA checks each linked folder once a day, or press **Sync now**. Only files that changed are read again. **Unlink** removes a folder's files from the course and from the tutor; Drive is not touched.
+
+Reading files uses a little of the course's AI allowance (embeddings, shown as *materials* in the usage figures).
+
+---
+
+## 13. Troubleshooting
 
 | Problem | What to do |
 |---|---|
 | No AI-TA icon in JupyterLab | Check that you started JupyterLab from the course environment (`conda activate …` first). Run `pip show jupyterlab-aita` there; if it's missing, `pip install jupyterlab-aita`, then restart JupyterLab |
 | The panel shows student mode for my own notebook | The notebook has an AI-TA stamp: it's a downloaded copy or a student preview. Work on your source notebook |
+| *Link folder* says AI-TA can't open the folder | Share the folder with the service account shown on the Materials tab as a Viewer (not the folder's parent), then try again. A link to a file, not a folder, doesn't work |
+| Students get *You need access* when they open a material | Drive decides who may open the file: share the folder with the class as well as with AI-TA |
 | "You don't teach any course" | Sign in to the console with the same Google account and check that you are the course's instructor |
 | *Check* finds no questions | Headings must be `**Q1 (4)**` on the first line of a markdown cell, with the question text below; answers must start with `##Ans` |
 | "Rubric component percentages add up to …" | The `##<percent>%` parts of one answer must add up to 100 |
@@ -475,6 +555,7 @@ You can read students' conversations with the tutor on the assignment's **Conver
 | The starter code is missing from the student preview | Only lines between `### BEGIN SOLUTION` and `### END SOLUTION` are removed. Without those markers, the whole answer cell is emptied |
 | A draft looks wrong or takes too long | Discard it and make the instruction more specific: the topic, the marks, the kind of answer. Drafts can take up to a minute |
 | Students' notebooks open with the wrong kernel | Set *Course → Settings → Python environment* (section 3.5); downloads after that use it |
+| `git push` or `git clone` says *repository not found*, though you can open the repository on GitHub | Git is signing in with a GitHub login your computer saved earlier for another account (on a Mac, in the keychain), not the account you use in the browser or with `gh`. Check which: `printf "protocol=https\nhost=github.com\n\n" \| git credential fill \| grep username`. To fix it, run `gh auth setup-git` (Git then uses the `gh` account for github.com), forget the old login with `printf "protocol=https\nhost=github.com\n\n" \| git credential reject`, and try again. The same applies to TAs and students |
 | A student's project repository is refused | The message says what to fix: the link, the branch, or a missing outputs folder. For a private repository, see section 8 |
 
 For anything else, contact your institution's AI-TA administrator.
