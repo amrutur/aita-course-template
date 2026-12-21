@@ -50,10 +50,11 @@ You need:
 2. You need to be an instructor in your institution before you can create courses:
    - **If your institution is already on AI-TA,** ask its administrator for the *instructor join link*. Open it, sign in, and ask to join. The administrator approves you under *Institution → Instructors*.
    - **If it isn't,** use *Register an institution* on the console home page. The platform administrator approves the institution, and you become its administrator.
+   - **If you teach on your own,** not through an institution, choose *set up a personal institution* on the console home page (or *Teach on your own* under *Register an institution*). It is an institution of one, for your courses. The platform administrator approves it as well. You can still add co-instructors and TAs to each course on its *Members* tab.
 
 ### 2.2 Create the course
 
-1. On the console home page, choose **+ New course**.
+1. On the console home page, choose **+ New course**. If you teach in more than one institution (your department and a personal one, say), choose the one the course belongs to: its policies apply and its AI use counts there, and the course can't be moved later.
 2. Fill in the course name, course code, term and **topics**. The tutor reads the topics to know what the course is about, so make them specific: "probability, Kalman filters, IMU and camera sensing" helps more than "perception". The course's **handle**, its name in AI-TA addresses and the notebook panel, is made from your institution, the term and the course code: for example `iisc.2027-jan.cp260`.
 3. Open the course's **Settings** and set:
    - **Who can join:** with a join link that you approve, or anyone with the link.
