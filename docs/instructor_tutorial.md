@@ -11,7 +11,7 @@ Your instructor repository has a copy of it in `docs/instructor_tutorial.md`, as
 | Piece | What it is | You use it to |
 |---|---|---|
 | **The console** | AI-TA's web site, at `https://<AI-TA address>/console` | create the course, manage students, set dates, grade and release |
-| **The AI-TA panel** | a sidebar in JupyterLab (the `jupyterlab-aita` package); in VS Code and Colab, the same panel inside the notebook (`import aita; aita.panel()`) | write, check, preview and upload assignments; students use it to ask the tutor and submit |
+| **The AI-TA panel** | a sidebar in JupyterLab (the `jupyterlab-aita` package) and in VS Code (the AI-TA extension); in Colab, the same panel inside the notebook (`import aita; aita.panel()`) | write, check, preview and upload assignments; students use it to ask the tutor and submit |
 | **Your instructor repository** | a private Git repository of your own | keep your source notebooks, which contain the solutions and rubrics |
 | **The course starter repository** | a Git repository each student gets a copy of | give students the course environment and setup steps |
 
@@ -226,24 +226,29 @@ You set the names in **Course → Settings → Python environment** at step 2.2:
 1. Copy `examples/lab_template.ipynb` to a new name in your instructor repository, for example `src/labs/lab01-bias.ipynb`. **The file name becomes the assignment's id** (`lab01-bias`), which students see in links, so choose it now.
 2. Open it in JupyterLab and run all cells (*Run → Run All Cells*). The template is a complete small lab on accelerometer bias and noise, with simulated data. It runs with only NumPy and Matplotlib.
 3. Read it through. It shows the three kinds of question you will use most:
-   - **Q1, a written question.** The `##Ans` cell holds the rubric.
+   - **Q1, a written question.** The `##Ans` cell holds the rubric, then two hints for the tutor (`##Hint1`, `##Hint2`; section 5.1).
    - **Q2, a code question with starter code.** The answer cell is a code cell starting with `## Ans`. Students get the function header, and the lines between `### BEGIN SOLUTION` and `### END SOLUTION` are replaced by `# YOUR CODE HERE`. The rubric follows in a markdown cell.
    - **An `##End` cell** after Q2's rubric, so the "Part 2" introduction after it reaches students.
    - **Q3, a question with its own setup.** A code cell (the histogram) sits between the question heading and its answer.
 
 [Section 5](#5-the-ai-ta-notebook-format) explains the format. The short version: a question starts with `**Q<n> (<marks>)**`, its answer region starts with `##Ans`, and the rubric is a list of `##<percent>%` parts.
 
-**In VS Code (or Colab).** Choose the course kernel for the notebook, then add a code cell at the top and run it:
+**In VS Code.** Install the AI-TA extension (until it is on the Marketplace, your AI-TA operator gives you an `aita-0.1.2.vsix` file: *Extensions → … → Install from VSIX…*). Open the notebook and choose the **AI-TA** icon in the activity bar on the left. The panel opens in the side bar with the same sections as in JupyterLab: *Assignment* (Check, Preview as student, Upload) and *Assistant*. It works on the notebook as it is in the editor, unsaved changes included, and needs no kernel. Three small differences from JupyterLab:
+- **Preview as student** saves the student version next to your notebook, as `lab01-bias-student-preview.ipynb`, and opens it beside it.
+- **The assistant's drafts** go after the cell you have selected in the notebook. They are shown in the panel first; **Insert** adds them to the notebook. **Check rubric** reviews the question you choose in the list next to it (press *Check* first to fill the list).
+- Otherwise the panel is the same: the course at the top, then **Check**, **Preview as student** and **Upload…**, and the assistant below.
+
+**In Colab** (or VS Code without the extension), choose the course kernel, then add a code cell at the top and run it:
 
 ```python
 import aita
 aita.panel()
 ```
 
-The panel appears under the cell, with the same sections as in JupyterLab: *Assignment* (Check, Preview as student, Upload) and *Assistant*. It reads the **saved** notebook, so save (Ctrl+S, or Cmd+S) before each action; it reminds you when the file is older than your last run. Three things differ from JupyterLab, because VS Code doesn't let the kernel change the open notebook:
-- **Preview as student** saves the student version next to your notebook, as `lab01-bias.student-preview.ipynb`; open it to look through it. In Colab it is downloaded.
-- **The assistant's drafts** are shown in the panel with a **Copy** button for each cell. Add a cell of the type shown and paste. *Draft* puts its draft after the cell number you give (empty: at the end), and *Check rubric* reviews the question you choose in the list.
-- **Upload** shows what it will do (new or replacing, draft or published) and waits for **Upload now**.
+The panel appears under the cell, with the same sections. It reads the **saved** notebook, so save (Ctrl+S, or Cmd+S) before each action; it reminds you when the file is older than your last run. Because the kernel can't change the open notebook:
+- **Preview as student** saves the student version next to your notebook, as `lab01-bias.student-preview.ipynb`. In Colab it is downloaded.
+- **The assistant's drafts** are shown with a **Copy** button for each cell. Add a cell of the type shown and paste. *Draft* puts its draft after the cell number you give (empty: at the end), and *Check rubric* reviews the question you choose in the list.
+- **Upload…** opens the upload form, as in JupyterLab (section 4.5).
 
 Delete the `aita.panel()` cell before you upload: a cell outside any question goes to students as it is. (If your students work in VS Code or Colab, keeping it gives them the tutor panel at the top of the notebook, which is harmless in JupyterLab too.)
 
@@ -251,7 +256,9 @@ Delete the `aita.panel()` cell before you upload: a cell outside any question go
 
 Open the AI-TA panel. Because this notebook is your own (not one downloaded from AI-TA), the panel opens in **author mode**:
 1. Type the AI-TA address if it asks, and choose **Sign in**. A browser tab opens. Sign in with Google there, then come back.
-2. Choose your **Course**. The list shows only the courses you teach.
+2. Choose your **Course** at the top of the panel. The list shows only the courses you teach; if you teach one, it is simply shown.
+
+The panel shows the course, then three buttons (**Check**, **Preview as student**, **Upload…**), then the **Assistant**. The upload details stay out of the way until you upload.
 
 If the panel says you teach no course, check that you created the course (section 2.2) with the same Google account.
 
@@ -260,12 +267,21 @@ If the panel says you teach no course, check that you created the course (sectio
 Replace the template's questions with your own, keeping the structure. The panel's **Assistant** section can help:
 - **Draft after this cell.** Select a cell and describe what you want, for example: *"A 5-mark question asking students to estimate the gyroscope bias from the same recording, with a rubric that gives partial credit for the right method."* The draft takes up to a minute. It appears in the panel, written in the notebook's own format. Read it, then **Insert** it or **Discard** it. Nothing changes in your notebook until you insert.
 - **Check rubric.** With a cell selected inside a question, it reviews that question; outside any question, every question. It points out ambiguous wording, model answers with mistakes, partial answers your rubric doesn't cover, and rubric parts an AI grader can't apply (for example "neat plots" without saying what neat means).
+- **Review the lab.** It reads the whole notebook, the text students read as well as the questions, as a colleague would. It covers:
+  - the lab's goals, and whether the questions test them;
+  - flow and clarity: missing explanations or set-up, jumps, unclear instructions;
+  - the difficulty curve, and questions much harder or easier than their marks suggest;
+  - what students must install or run first;
+  - a time estimate;
+  - the few changes that would help most.
 
-Both are billed to your course as authoring use. Check every draft yourself: you are responsible for the model answers.
+  You can add a question in the box, for example *"Is this too long for a 2-hour lab?"*.
+
+All three are billed to your course as authoring use. Check every draft yourself: you are responsible for the model answers.
 
 ### 4.4 Check and preview
 
-In the panel's **Assignment** section:
+In the panel:
 1. **Check** shows how AI-TA reads the notebook: the format, each question with its marks and number of rubric parts, the total, and warnings. It also says whether an assignment with this id already exists; uploading would then replace it.
 2. **Preview as student** builds the notebook exactly as students will download it and opens it beside yours, as `lab01-bias-student-preview.ipynb`. **Always look through the preview before uploading.** Check that:
    - every question and every setup cell students need is there;
@@ -276,14 +292,16 @@ In the panel's **Assignment** section:
 
 ### 4.5 Upload and publish
 
-Choose **Upload**, then confirm:
+Choose **Upload…**. AI-TA checks the notebook again and opens the upload form, filled in from the file name (or from the last upload):
 - **Assignment id** and **Title.**
 - **Kind:** *lab* (tutor on, graded). You set the kind when you first upload an assignment; change it later in the console.
 - **Opens:** empty means as soon as it is published. Before this time, students see the assignment listed but can't open it.
 - **Due:** in your time zone. Empty means no due date.
 - **Publish now:** leave it unticked to upload a draft that only staff can see.
 
-After the first upload, the notebook remembers the course and id, so the next upload needs no choices.
+Under the form, a line says what the upload will do: create a new assignment or replace one (keeping its submissions), and whether students will see it. It changes as you change the form. Choose **Upload now**, or **Cancel**.
+
+After the first upload, the notebook remembers the course and id, and the panel says *Uploaded before as …*. The next upload is **Upload…**, then **Upload now**.
 
 Then, in the console, open the assignment's **Settings** tab for what the panel doesn't set:
 - **Late work:** accept it and mark it late, refuse it, or take a penalty per day late with a cut-off.
@@ -355,6 +373,23 @@ Explain why the bias estimate gets better with longer recordings, and when it st
 - Name common mistakes the grader should catch.
 - Don't ask for things the grader can't see. It sees the student's answer cells and their text outputs and images, not their screen or their files.
 
+**Hints for the tutor (optional).** After the rubric, in the same markdown cell, you can give the tutor a ladder of hints, from gentle to specific, one per line:
+
+```markdown
+##Ans
+##40% Names the three translations and three rotations.
+##60% Explains that a rigid body has no internal degrees of freedom.
+##Hint1 How many numbers do you need to fix one point of the body?
+##Hint2 With one point fixed, what can the body still do?
+##Hint3 Count the rotations about three axes through that point.
+```
+
+- **How the tutor uses them:** when a student is stuck, it gives the first hint not yet given in that conversation, and the next one only if the student is still stuck. It prefers your hints to its own and keeps the ones not yet given private, like the rubric.
+- **The grader ignores them.** They don't change the marks.
+- **Where they go:** in the answer region, which students never see. That is the `##Ans` cell or the rubric cell after it, or the end of the solution cell in nbgrader. *Check* warns if a `##Hint` line would reach students: in a question cell, or as a comment in a code answer outside `### BEGIN SOLUTION`.
+- **Format:** a hint runs to the next line starting with `##`. The numbers are optional; numbered hints are given in number order.
+- **In *Check*:** each question shows how many hints it has.
+
 ### 5.2 How AI-TA divides a notebook
 
 AI-TA reads a notebook from top to bottom and gives every cell a role:
@@ -394,6 +429,7 @@ If you already have notebooks in **nbgrader** (cell metadata from the nbgrader t
 
 As in nbgrader, code outside `### BEGIN SOLUTION`/`### END SOLUTION` in a solution cell stays as starter code, and a markdown solution cell becomes `YOUR ANSWER HERE`. One difference from running nbgrader yourself:
 - AI-TA doesn't run the tests. The AI grader marks against your solution, so end a written solution with a short "Marking:" list of what earns the points.
+- Hints for the tutor (section 5.1) go at the end of the solution cell, as `##Hint1 …` lines.
 
 ### 5.5 Images, data and media
 
