@@ -377,7 +377,7 @@ Explain why the bias estimate gets better with longer recordings, and when it st
 
 - **A misconception you see every year.** "Students take the table's push to be gravity" turns into a hint that tackles it head on.
 - **Your course's way of doing it.** A sign convention, notation, or the method this lab is meant to practise, so the tutor doesn't lead students to a different one.
-- **How far help may go.** The last hint is as specific as you want the tutor to get. A short ladder that stops at the idea keeps it from walking students to the answer.
+- **How far help may go.** The last hint is as specific as the tutor will get. A short ladder that stops at the idea keeps it from walking students to the answer.
 - **The same help for everyone.** Every stuck student gets the same first nudge, which matters for graded work.
 
 For a standard question with none of these, leave the hints out.
@@ -393,7 +393,7 @@ After the rubric, in the same markdown cell, write the ladder from gentle to spe
 ##Hint3 Count the rotations about three axes through that point.
 ```
 
-- **How the tutor uses them:** when a student is stuck, it gives the first hint not yet given in that conversation, and the next one only if the student is still stuck. It prefers your hints to its own and keeps the ones not yet given private, like the rubric. It may still explain in its own words around a hint, and a student who keeps pushing can get more than the ladder says. Hints guide the tutor; they are not a hard limit. Try your question as a student (section 4.6) to see how far it goes.
+- **How the tutor uses them:** when a student is stuck, it gives the first hint not yet given in that conversation, and the next one only if the student is still stuck. It prefers your hints to its own and keeps the ones not yet given private, like the rubric. It never goes beyond your last hint, and it gives the next hint only after the student changes their answer, not just because they ask again. The tutor is a language model, so treat this as a strong guide rather than a guarantee, and try your question as a student (section 4.6) to see how far it goes.
 - **The grader ignores them.** They don't change the marks.
 - **Where they go:** in the answer region, which students never see. That is the `##Ans` cell or the rubric cell after it, or the end of the solution cell in nbgrader. *Check* warns if a `##Hint` line would reach students: in a question cell, or as a comment in a code answer outside `### BEGIN SOLUTION`.
 - **Format:** a hint runs to the next line starting with `##`. The numbers are optional; numbered hints are given in number order.
