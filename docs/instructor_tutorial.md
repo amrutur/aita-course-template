@@ -294,7 +294,14 @@ In the panel:
 
 Choose **Upload…**. AI-TA checks the notebook again and opens the upload form, filled in from the file name (or from the last upload):
 - **Assignment id** and **Title.**
-- **Kind:** *lab* (tutor on, graded). You set the kind when you first upload an assignment; change it later in the console.
+- **Kind:** *lab* (tutor on, its replies checked, graded). You set the kind when you first upload an assignment; change it, and the tutor setting below, on the assignment's *Settings* tab in the console.
+- **Tutor:** how much the tutor may give on this assignment.
+  - *On, checked* (labs): before a student sees a reply, AI-TA checks it against your model answer and rubric. A reply that gives the answer away or quotes the rubric is rewritten. Replies arrive in one piece, a few seconds later, instead of word by word.
+  - *On, nudges only* (quizzes, if you turn the tutor on): checked more strictly, and only your first hint is used.
+  - *On, unchecked* (practice and projects): replies appear as they are written.
+  - *Off*: the tutor refuses.
+
+  Changing the kind resets it to the kind's default. You can see what the check did in a conversation on the *Conversations* tab.
 - **Opens:** empty means as soon as it is published. Before this time, students see the assignment listed but can't open it.
 - **Due:** in your time zone. Empty means no due date.
 - **Publish now:** leave it unticked to upload a draft that only staff can see.
