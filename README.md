@@ -43,8 +43,11 @@ Add the course's packages to the starter's `environment.yml` and push; then `con
 ## Write an assignment
 
 1. Copy a template from `examples/` into `src/labs/` (or `quizzes/`, `practice/`). The file name becomes the assignment id, so name it for good: `lab01_imu.ipynb`.
-2. Edit it. Questions start with `**Q1 (10 marks)**`; answers start with `##Ans`; the rubric is `##40% …`, `##60% …`; a cell with just `##End` ends an answer early. The templates show each part.
-3. In the AI-TA panel: **Check**, **Preview as student**, then **Upload**.
+2. Edit it. Questions start with `**Q1 (10 marks)**`; answers start with `##Ans`; the rubric is `##40% …`, `##60% …`; a cell with just `##End` ends an answer early; `##Hint1 …`, `##Hint2 …` in the answer give the tutor hints to offer, gentlest first. The templates show each part.
+3. In the AI-TA panel: **Check**, **Preview as student**, then **Upload…**. *Review the lab* in the panel's assistant gives feedback on the whole notebook.
+   - **JupyterLab:** the panel is on the right.
+   - **VS Code:** install the AI-TA extension (download the `.vsix` from [aita-vscode releases](https://github.com/amrutur/aita-vscode/releases/latest), then *Extensions → … → Install from VSIX…*) and choose the AI-TA owl in the activity bar. Or run `import aita; aita.panel()` in a cell of the notebook.
+   - **Colab:** `%pip install -U aita-client`, then `import aita; aita.panel()` in a cell.
 4. Commit and push, so your staff have the source.
 
 Projects have no notebook: copy `examples/project_template.md` into `src/projects/` and enter the brief and parts in the console.
