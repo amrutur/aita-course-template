@@ -525,7 +525,9 @@ Instead of leaving the project to the end, students can build it up week by week
    If the course has more than one project with an `M3`, write `##Milestone <project id>:M3`.
 3. **Check** lists the question as a *project step*. *Check* and the upload warn about a milestone the project doesn't have, a milestone that another lab already has, and a `##Milestone` line students would see.
 
-Students see *Project step · M3* on the question, with the milestone's description, and on the project's page each milestone links to its lab. On a project step the tutor works as a collaborator rather than holding back an answer: it knows the project brief, the milestone, and the student's own earlier milestones with your feedback on them, and it helps with planning, methods and debugging without writing the student's code or report. The *Tutor* setting's reply check doesn't apply to project steps. Write each milestone so it can be started even if the previous one went badly, or put a reference version of the previous milestone in *Materials* once its lab closes.
+Students see *Project step · M3* on the question, with the milestone's description, and on the project's page each milestone links to its lab. On a project step the tutor works as a collaborator rather than holding back an answer: it knows the project brief, the milestone, and the student's own earlier milestones with your feedback on them, and it helps with planning, methods and debugging without writing the student's code or report. The *Tutor* setting's reply check doesn't apply to project steps.
+
+The project's **Project** tab shows the **milestone trail**: one row per student, one column per milestone, with their marks (or *Submitted*, *Not yet*, *Missed*), and the commit their repository pointed to when they submitted the lab, linked to GitHub. Two students with the same commit are flagged. Students see their own trail on the project's page. Write each milestone so it can be started even if the previous one went badly, or put a reference version of the previous milestone in *Materials* once its lab closes.
 
 ---
 
@@ -546,7 +548,7 @@ The course's **Dashboard** tab (instructors and TAs) shows the whole course at o
 
 **Resources**, at the end of the dashboard, shows what the course costs to run, for this month or one you pick. The AI part counts calls and tokens by use (tutor, grading, authoring, reading course materials, polls) and by model, with an estimated cost from the models' list prices. Storage counts the files students and you uploaded (images, recordings, write-ups) and the course-materials index. These are estimates for planning; your institution's cloud bill is the real figure.
 
-You can read students' conversations with the tutor on the assignment's **Conversations** tab. They show where students got stuck, which is often the best guide to what to explain in the next class.
+You can read students' conversations with the tutor on the assignment's **Conversations** tab. To see everything one student has done, click their name on *Members* or in the gradebook: their page lists each assignment with their submission and marks, and their conversations with the tutor question by question; open one to read it. They show where students got stuck, which is often the best guide to what to explain in the next class.
 
 ---
 
