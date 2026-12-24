@@ -406,6 +406,7 @@ After the rubric, in the same markdown cell, write the ladder from gentle to spe
 - **Where they go:** in the answer region, which students never see. That is the `##Ans` cell or the rubric cell after it, or the end of the solution cell in nbgrader. *Check* warns if a `##Hint` line would reach students: in a question cell, or as a comment in a code answer outside `### BEGIN SOLUTION`.
 - **Format:** a hint runs to the next line starting with `##`. The numbers are optional; numbered hints are given in number order.
 - **In *Check*:** each question shows how many hints it has.
+- **`##Milestone`** lines go in the answer region in the same way and mark a question as a project step (section 8.1).
 
 ### 5.2 How AI-TA divides a notebook
 
@@ -500,6 +501,31 @@ When a student submits, AI-TA records the commit their branch points to at that 
 3. **Release grades** when everyone is marked.
 
 The submissions list flags a repository that more than one student submitted.
+
+### 8.1 A project built up through the labs
+
+Instead of leaving the project to the end, students can build it up week by week: each lab ends with a **project step** that applies that week's idea to the project. The project step is graded with the lab, so it counts toward the grade, and the tutor helps with it knowing the project.
+
+1. **Give the project milestones.** On the project's page, under **Milestones (optional)**, add one per step: an id (`M1`, `M2`, … are filled in), a name, and what the student has at the end of it. Students see them on the project's page.
+2. **Make the last question of a lab the project step.** Write it as an ordinary question, and put a `##Milestone` line in its answer region, next to the rubric and hints:
+
+   ```text
+   **Q5 (10)**
+   Project step. Calibrate the camera you use for the project, using what you did in Q2–Q4.
+   Put the code in `project/calibration/` in your repository. Here, report the intrinsics,
+   show one image before and after undistortion, and say how you checked the result.
+   ##Ans
+   fx ≈ fy ≈ 800 px; reprojection error under 0.5 px.
+   ##30% Reports intrinsics with units and a reprojection error.
+   ##40% Shows a before/after pair where straight lines become straight.
+   ##30% Explains how the result was checked.
+   ##Milestone M3
+   ```
+
+   If the course has more than one project with an `M3`, write `##Milestone <project id>:M3`.
+3. **Check** lists the question as a *project step*. *Check* and the upload warn about a milestone the project doesn't have, a milestone that another lab already has, and a `##Milestone` line students would see.
+
+Students see *Project step · M3* on the question, with the milestone's description, and on the project's page each milestone links to its lab. Write each milestone so it can be started even if the previous one went badly, or put a reference version of the previous milestone in *Materials* once its lab closes.
 
 ---
 
