@@ -72,6 +72,7 @@ Do this under **Members**:
   - To get each student's institutional ID number and institutional e-mail too, set them under *Settings → When students join, ask for*: optional, required or not asked. You can give your institution's e-mail domain (`iisc.ac.in`) so addresses elsewhere are refused. AI-TA doesn't check that the address belongs to the student. Students who joined earlier are asked for anything required when they next open the course page.
   - Or use *Import a roster*: a CSV of e-mail addresses.
   - If your course runs in an LMS (Moodle), students are added when they first open AI-TA from it. Ask your administrator to connect the LMS.
+- **Point students to the Tutorial tab.** Every course page has a *Tutorial* tab. Staff see this tutorial there; students see a student tutorial: joining, setting up, working on an assignment, how the tutor helps, submitting, grades and regrades. *See the student tutorial* on that tab shows you what they read.
 
 ---
 
