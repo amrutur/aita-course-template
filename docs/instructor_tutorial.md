@@ -525,7 +525,7 @@ Instead of leaving the project to the end, students can build it up week by week
    If the course has more than one project with an `M3`, write `##Milestone <project id>:M3`.
 3. **Check** lists the question as a *project step*. *Check* and the upload warn about a milestone the project doesn't have, a milestone that another lab already has, and a `##Milestone` line students would see.
 
-Students see *Project step · M3* on the question, with the milestone's description, and on the project's page each milestone links to its lab. Write each milestone so it can be started even if the previous one went badly, or put a reference version of the previous milestone in *Materials* once its lab closes.
+Students see *Project step · M3* on the question, with the milestone's description, and on the project's page each milestone links to its lab. On a project step the tutor works as a collaborator rather than holding back an answer: it knows the project brief, the milestone, and the student's own earlier milestones with your feedback on them, and it helps with planning, methods and debugging without writing the student's code or report. The *Tutor* setting's reply check doesn't apply to project steps. Write each milestone so it can be started even if the previous one went badly, or put a reference version of the previous milestone in *Materials* once its lab closes.
 
 ---
 
