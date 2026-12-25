@@ -565,7 +565,8 @@ You can read students' conversations with the tutor on the assignment's **Conver
 ### Deleting an assignment or a course
 
 - **An assignment or project:** **Delete** on *Course → Assignments*. This works only while no student has submitted it or asked the tutor about it; your own test submissions go with it. Once students have worked on it, **Close** it instead.
-- **A course:** *Delete…* under the course's card on your home page (or the end of *Course → Settings*), typing the course handle to confirm. Students and TAs lose it at once. For 30 days it is listed under *Deleted courses* on your home page, with **Restore**; after that it is erased, with its submissions, grades and conversations. A course with no students and no assignments (one made by mistake) is erased at once. Your GitHub repositories are not touched.
+- **A course:** *Delete…* under the course's card on your home page (or the end of *Course → Settings*), typing the course handle to confirm. Students and TAs lose it at once. For 30 days it is listed under *Deleted courses* on your home page, with **Restore**; after that it is erased, with its submissions, grades, conversations and files. To erase it sooner, choose **Erase now** there (download the course archive first if you need it; this can't be undone). A course with no students and no assignments (one made by mistake) is erased at once. Your GitHub repositories and Drive folders are not touched.
+- **The erasure receipt.** Each erasure ends with a receipt, kept under *Your account → Erased courses*. It shows what AI-TA held for the course, a second count after the erasure that must find nothing (*Verified: nothing left*), who erased it and when, and the date by which backups no longer hold it. Show it to your institution if it asks for proof. It contains no students' names or work.
 - **People:** **Remove** on *Course → Members*. A student can also leave the course themselves, or cancel a request to join.
 
 ---
