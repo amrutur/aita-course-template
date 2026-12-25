@@ -36,7 +36,7 @@ Contents:
 
 You need:
 - **The AI-TA address** for your institution, for example `https://ai-ta.example.edu`. Ask your institution's AI-TA administrator. This tutorial writes it as `<AI-TA address>`.
-- **A Google account** to sign in to AI-TA. Use the address your institution knows you by.
+- **A Google account** to sign in to AI-TA. Use the address your institution knows you by. At your first sign-in, AI-TA asks you to accept its terms of use and privacy notice (your course material stays yours; AI marks are drafts you are responsible for) and whether your conversations may be used to improve AI-TA (No unless you choose Yes; *Your account*, your name at the top of the page, changes it). Your students are asked the same.
 - **A GitHub account**, for the repositories.
 - **A computer** running Windows, macOS or Linux, with about 5 GB free for the course environment.
 
@@ -643,4 +643,4 @@ Reading files uses a little of the course's AI allowance (embeddings, shown as *
 | `git push` or `git clone` says *repository not found*, though you can open the repository on GitHub | Git is signing in with a GitHub login your computer saved earlier for another account (on a Mac, in the keychain), not the account you use in the browser or with `gh`. Check which: `printf "protocol=https\nhost=github.com\n\n" \| git credential fill \| grep username`. To fix it, run `gh auth setup-git` (Git then uses the `gh` account for github.com), forget the old login with `printf "protocol=https\nhost=github.com\n\n" \| git credential reject`, and try again. The same applies to TAs and students |
 | A student's project repository is refused | The message says what to fix: the link, the branch, or a missing outputs folder. For a private repository, see section 8 |
 
-For anything else, contact your institution's AI-TA administrator.
+For anything else, or a question or idea about AI-TA, use **Report an issue** at the top of any console page. The people who run AI-TA reply there; your home page shows when they have. Questions about your institution's account (access, quotas) go to its AI-TA administrator.
