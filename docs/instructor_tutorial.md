@@ -548,6 +548,8 @@ The course's **Dashboard** tab (instructors and TAs) shows the whole course at o
 
 **Resources**, at the end of the dashboard, shows what the course costs to run, for this month or one you pick. The AI part counts calls and tokens by use (tutor, grading, authoring, reading course materials, polls) and by model, with an estimated cost from the models' list prices. Storage counts the files students and you uploaded (images, recordings, write-ups) and the course-materials index. These are estimates for planning; your institution's cloud bill is the real figure.
 
+**Downloads** (*Settings → Downloads*): the **course archive** (settings, members, each assignment with its model answers, rubrics and hints, every submission and grade, the gradebook, polls) and **all tutor conversations** (every student's, with an index you can open in a spreadsheet). Both are ZIP files with readable files and the same as data. They contain students' personal data, so keep them as your institution requires. Download the archive before you delete a course.
+
 You can read students' conversations with the tutor on the assignment's **Conversations** tab. To see everything one student has done, click their name on *Members* or in the gradebook: their page lists each assignment with their submission and marks, and their conversations with the tutor question by question; open one to read it. They show where students got stuck, which is often the best guide to what to explain in the next class.
 
 ---
