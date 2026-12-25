@@ -36,7 +36,7 @@ Contents:
 
 You need:
 - **The AI-TA address** for your institution, for example `https://ai-ta.example.edu`. Ask your institution's AI-TA administrator. This tutorial writes it as `<AI-TA address>`.
-- **A Google account** to sign in to AI-TA. Use the address your institution knows you by. At your first sign-in, AI-TA asks you to accept its terms of use and privacy notice (your course material stays yours; AI marks are drafts you are responsible for) and whether your conversations may be used to improve AI-TA (No unless you choose Yes; *Your account*, your name at the top of the page, changes it). Your students are asked the same.
+- **A Google account** to sign in to AI-TA. Use the address your institution knows you by. At your first sign-in, AI-TA asks you to accept its terms of use and privacy notice (your course material stays yours; AI marks are drafts you are responsible for) and whether you opt in to platform improvement (your interaction data, anonymised, used to improve AI-TA; off unless you choose it, with every feature either way; *Your account*, your name at the top of the page, changes it). Your students are asked the same.
 - **A GitHub account**, for the repositories.
 - **A computer** running Windows, macOS or Linux, with about 5 GB free for the course environment.
 
