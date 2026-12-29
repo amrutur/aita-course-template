@@ -97,8 +97,10 @@ You write assignments in JupyterLab with the Kriyadhya panel. Students use the s
 
 You need **Git** and **Miniforge** (which provides `conda`).
 - **Windows:** download `Miniforge3-Windows-x86_64.exe` from https://conda-forge.org/download/ and run it. Use **Miniforge Prompt** from the Start menu for every command below. Install Git from https://git-scm.com.
-- **macOS:** run `xcode-select --install` in Terminal (this provides Git). Then download the Miniforge installer for your Mac from https://conda-forge.org/download/ and run it with `bash Miniforge3-*.sh`. Reopen Terminal.
+- **macOS:** run `xcode-select --install` in Terminal (this provides Git). Then download the Miniforge installer for your Mac from https://conda-forge.org/download/ (**arm64** for Apple silicon, M1 and later; **x86_64** for Intel) and run it with `bash Miniforge3-*.sh`. Reopen Terminal.
 - **Linux:** install Git with your package manager, then download and run `Miniforge3-Linux-x86_64.sh` with `bash`.
+
+**Check that you are using Miniforge.** Open a new terminal (Miniforge Prompt on Windows) and run `conda info`: *base environment* should be a `miniforge3` folder, and on an Apple-silicon Mac *platform* should be `osx-arm64`. Anaconda and Miniconda (older conda, other channels, or an Intel build under Rosetta) often fail to build the course environment with `Found conflicts!` or `UnsatisfiableError`. Miniforge can sit beside them; just make sure `conda info` shows Miniforge's. Run the course's commands with no environment active (`conda deactivate` until no `(name)` shows at the start of the prompt). The *Setting up* section of the course's Configure tab, and the READMEs of the instructor and starter repositories, say the same for students and staff.
 
 ### 3.2 Your repositories
 
@@ -689,6 +691,7 @@ Reading files uses a little of the course's AI allowance (embeddings, shown as *
 | A cell is missing from the student preview | It is in an answer region (section 5.2). Put an `##End` cell before it, or move it below the next question's heading |
 | The starter code is missing from the student preview | Only lines between `### BEGIN SOLUTION` and `### END SOLUTION` are removed. Without those markers, the whole answer cell is emptied |
 | A draft looks wrong or takes too long | Discard it and make the instruction more specific: the topic, the marks, the kind of answer. Drafts can take up to a minute |
+| `conda env create` says `Found conflicts!` or `UnsatisfiableError` | The `conda` in that terminal isn't Miniforge's. Check with `conda info` (section 3.1), install Miniforge, open a new terminal and try again |
 | Students' notebooks open with the wrong kernel | Set *Course → Configure → Python environment* (section 3.5); downloads after that use it |
 | A student's repository has an old `environment.yml` | *Configure → GitHub → 5. Course environment* lists repositories Kriyadhya couldn't update and why; press **Send environment.yml now** to try again. The student then runs `git pull` and `conda env update -f environment.yml --prune` |
 | `git push` or `git clone` says *repository not found*, though you can open the repository on GitHub | Git is signing in with a GitHub login your computer saved earlier for another account (on a Mac, in the keychain), not the account you use in the browser or with `gh`. Check which: `printf "protocol=https\nhost=github.com\n\n" \| git credential fill \| grep username`. To fix it, run `gh auth setup-git` (Git then uses the `gh` account for github.com), forget the old login with `printf "protocol=https\nhost=github.com\n\n" \| git credential reject`, and try again. The same applies to TAs and students |
