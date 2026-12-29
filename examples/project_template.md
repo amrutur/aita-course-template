@@ -35,7 +35,7 @@ Estimate the path of a phone carried around a closed loop (for example a corrido
 - A GitHub repository with your code, a `README.md` that says how to reproduce your results, and an `outputs/` folder with the figures and numbers in your write-up.
 - A write-up as a PDF of at most 6 pages: method, results with figures, and a discussion of what works and what does not.
 
-Hand in both on the project's page in AI-TA. The commit your branch points to when you submit is what gets marked; you can submit again until the due date.
+Hand in both on the project's page in Kriyadhya. The commit your branch points to when you submit is what gets marked; you can submit again until the due date.
 
 **Using the tutor.** Ask about methods, errors, and how to judge your results. It will not write your code or your write-up.
 ```

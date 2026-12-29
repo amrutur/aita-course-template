@@ -1,0 +1,43 @@
+# The course environment: the one file the whole course builds from. Create it
+# from the repository's top folder:
+#
+#     conda env create -f environment.yml
+#     conda activate mycourse
+#     python -m ipykernel install --user --name mycourse --display-name "My course"
+#
+# After changing it:  conda env update -f environment.yml --prune
+#
+# Instructor: add the course's packages here, then commit and push. Kriyadhya
+# copies this file to the course's starter and to every student's repository
+# (Course -> Configure -> GitHub -> 5. Course environment). When Kriyadhya makes
+# your instructor repository from this template, it puts the course's kernel
+# name in place of "mycourse". Keep it to packages from conda-forge and PyPI:
+# nothing that installs from a folder of this repository (`-e .`), because the
+# same file goes to the students' repositories.
+name: mycourse
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - pip
+
+  # JupyterLab and notebook tools
+  - jupyterlab>=4.5,<5
+  - ipykernel
+  - ipywidgets
+  - jupyterlab-git      # the Git panel in JupyterLab
+  - nbstripout          # keeps notebook outputs out of commits
+  - git
+  - gh                  # GitHub sign-in from the terminal: gh auth login
+
+  # The course's libraries
+  - numpy
+  - pandas
+  - matplotlib
+
+  # Testing, for the students' own package in the starter's src/
+  - pytest
+
+  - pip:
+      - jupyterlab-aita>=0.2.0  # the Kriyadhya panel (right sidebar)
