@@ -373,6 +373,21 @@ A submission by staff is marked as a **staff test**. You can grade it to see how
 
 ---
 
+### 4.7 From a terminal, or with your own AI agent
+
+Everything the panel's *Check*, *Preview as student* and *Upload* do also works from a terminal, with the `aita` command that comes with the course environment (or `pip install aita-client`). The first command opens a sign-in link in your browser:
+
+```bash
+aita author courses                          # the courses you teach
+aita author check src/labs/lab01_imu.ipynb   # questions, points, rubric parts, warnings
+aita author preview src/labs/lab01_imu.ipynb # writes lab01_imu.student-preview.ipynb
+aita author upload src/labs/lab01_imu.ipynb --open "2027-01-06 09:00" --due "2027-01-13 23:59"
+```
+
+Give `--server https://…` the first time. The course and assignment id are worked out as the panel does: `--course` and `--id`, else from an earlier upload of the same notebook, your only course, and the file name. `upload` shows what it will do and asks first (`--yes` skips the question); it uploads a draft unless you add `--publish`. No AI runs for these commands, so they use no credits.
+
+**Your own AI agent.** If you write labs with an AI coding agent (Claude Code, GitHub Copilot, Codex), it can run these commands itself: ask it to check the lab and fix the warnings, or to preview it and look for anything that gives the answer away. It uses your own AI subscription, not the course's credits. Your instructor repository has an `AGENTS.md` (and a `CLAUDE.md` pointing to it) that tells agents the notebook format, how to write rubrics and hints, and the rules: solutions stay in answer regions, nothing secret under `handouts/`, upload only when you ask. Agents read it by themselves. If your repository was made before 2026-12-31, copy `AGENTS.md` and `CLAUDE.md` from the [course template](https://github.com/amrutur/aita-course-template).
+
 ## 5. The Kriyadhya notebook format
 
 Kriyadhya reads three formats: its own (described here), **nbgrader** and **Otter-Grader**. Use Kriyadhya's own format unless you already have nbgrader or Otter notebooks (section 5.4).
