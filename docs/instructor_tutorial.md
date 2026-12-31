@@ -46,11 +46,13 @@ You need:
 
 ### 2.1 Join your institution
 
-1. Open `https://<Kriyadhya address>/console` and sign in with Google.
-2. You need to be an instructor in your institution before you can create courses:
-   - **If your institution is already on Kriyadhya,** ask its administrator for the *instructor join link*. Open it, sign in, and ask to join. The administrator approves you under *Institution → Instructors*.
-   - **If it isn't,** use *Register an institution* on the console home page. The platform administrator approves the institution, and you become its administrator.
-   - **If you teach on your own,** not through an institution, choose *set up a personal institution* on the console home page (or *Teach on your own* under *Register an institution*). It is an institution of one, for your courses. The platform administrator approves it as well. You can still add co-instructors and TAs to each course on its *Members* tab.
+1. Open `https://<Kriyadhya address>`. The front page describes the platform; choose **Register to teach** (or **Sign in**, if you have been here before) and sign in with Google.
+2. You need to be an instructor in your institution before you can create courses. *Register to teach* offers three ways:
+   - **My institution is already here:** ask its administrator for the *instructor join link*. Open it, sign in, and ask to join. The administrator approves you under *Institution → Instructors*.
+   - **Register my institution:** the platform operator approves the institution, and you become its administrator.
+   - **I teach on my own:** a personal institution, an institution of one, for your courses. The platform operator approves it as well. You can still add co-instructors and TAs to each course on its *Members* tab.
+
+   You can have one registration waiting at a time. Your home page shows it, and you can withdraw it there.
 
 ### 2.2 Create the course
 
@@ -61,6 +63,8 @@ You need:
    | Section | What it sets | Where this tutorial covers it |
    |---|---|---|
    | **Course details** | name, topics, description and links, who can join, the tutor, regrade requests, what students give when they join | here, and 2.3 |
+   | **Public catalog** | whether anyone can find the course on the *Courses* page, and how requests from there are taken | 2.3 |
+   | **AI credits** | what the course may spend on AI, and each student's weekly tutor allowance | 2.4 |
    | **Python environment** | the course's kernel name and packages | step 4 below, and 3.5 |
    | **GitHub** | the course's organisation and repositories | 3.2 |
    | **LMS** | only when the course is connected to an LMS | your administrator |
@@ -83,11 +87,24 @@ Do this under **Members**:
 - **Students:**
   - *Create a join link* and share it, for example in your first announcement (post it on the **Announcements** tab). Students open it, sign in with their Google account, give their full name, and wait for your approval under *Members*.
   - To get each student's institutional ID number and institutional e-mail too, set them under *Configure → Course details → When students join, ask for*: optional, required or not asked. You can give your institution's e-mail domain (`iisc.ac.in`) so addresses elsewhere are refused. Kriyadhya doesn't check that the address belongs to the student. Students who joined earlier are asked for anything required when they next open the course (it opens on their Configure tab).
+  - **Or list the course in the public catalog** (*Configure → Public catalog*). Anyone can browse the catalog at `https://<Kriyadhya address>/console/catalog` without signing in; they see the course's name, institution, term, instructor and the **summary** you write there (the description stays for members). Signed-in visitors can **ask to join**, and every such request waits for your approval, whatever *Who can join* says. You can turn requests off, stop taking them once a number are waiting (100 unless you change it), and take them only from given e-mail domains. Your institution can keep all its courses out of the catalog, or take requests only from its own domains.
+  - **Many requests?** Under *Members → Waiting for approval* each request says where it came from (*Join link* or *Catalog*). Tick some and *Approve selected* or *Decline selected*, *Decline all from the catalog*, or decline every request from one e-mail domain. Someone declined can't ask again; you can still add them yourself. Each person can have at most 5 catalog requests waiting across all courses.
   - Or use *Import a roster*: a CSV of e-mail addresses.
   - If your course runs in an LMS (Moodle), students are added when they first open Kriyadhya from it. Ask your administrator to connect the LMS.
 - **Point students to the Tutorial tab.** Every course page has a *Tutorial* tab. Staff see this tutorial there; students see a student tutorial: joining, setting up, working on an assignment, how the tutor helps, submitting, grades and regrades. *See the student tutorial* on that tab shows you what they read.
 
 ---
+
+### 2.4 AI credits
+
+Kriyadhya counts the AI your course uses in **credits**; one credit is ₹1 of estimated AI cost. A tutor reply is about one credit, grading one answer about half a credit. Your institution has a wallet of credits (a new one starts with 2,500 free), and every course draws on it. *Configure → AI credits* shows:
+
+- **Development**: what you and your TAs use while writing assignments, reading course materials and trying the tutor.
+- **Teaching**: what students' tutor, grading and polls use. It may run a little past its budget so a class isn't cut off in the middle of a lab.
+- **Held back for grading**: credits kept for grading the answers still to come, which students' tutor can't use.
+- Each student's **weekly tutor allowance** (50 credits unless your institution or you change it). It starts again every Monday. A student who uses it up is told when it starts again, and can still work and submit.
+
+Budgets are optional. A part with no budget, which is how a new course starts unless your institution sets defaults, can use whatever credits the institution has left; the page shows it as *no budget of its own*, with what it has used so far. Set a budget only to keep one course from using up the institution's credits. Leave a box empty to follow your institution's defaults; the weekly allowances apply either way. Before a grading run, Kriyadhya checks there are enough credits for it, and one submission can be AI-graded at most 10 times. When the credits are nearly used up you see a notice; when they run out the tutor pauses for students. Ask your institution's administrator, or the people who run Kriyadhya, for more.
 
 ## 3. Set up your machine
 
@@ -391,6 +408,7 @@ Explain why the bias estimate gets better with longer recordings, and when it st
   ```
 
 - **Where an answer ends:** at the next question heading. To end it earlier, add a markdown cell containing only `##End`. The cells after it are shown to students: an introduction to the next part, or closing remarks after the last question. The `##End` cell itself is removed.
+- **Notes between questions:** to teach or set the scene before the next question, start the first note cell with `##Note` (no space: `## Note` is a markdown heading). It ends the previous answer, like `##End`, in the same cell: students see the cell without the `##Note` line, and so they see everything up to the next question. The tutor reads the notes as background when helping with the next question. `##Note: Homogeneous coordinates` keeps the title. Without `##Note` or `##End`, notes after an answer are part of that answer, hidden from students, and *Check* warns.
 - `##Ans` counts only at the start of a line, so you can write "answer in the `##Ans` cell" in your instructions.
 
 **Rubrics.** A rubric is a list of parts. Each part starts with `##<percent>%` and says what earns that share of the marks:
@@ -402,6 +420,9 @@ Explain why the bias estimate gets better with longer recordings, and when it st
 ```
 
 - The percentages must add up to exactly 100, or the upload is refused.
+- **Show the breakdown in the question** if you want students to see it: number the parts with their share, `1. (20%) Why does the estimate drift?  2. (70%) Explain the fix.`, and give the rubric the same parts in the same order (`##20% … ##70% … ##10% …`). The rubric is what marks are given by; *Check* warns when the question's percentages don't match its parts. You may leave the last parts (presentation, say) out of the question. A `(N%)` counts as a breakdown after a list marker (`1.`, `2)`, `(a)`, `b.`, `-`) or at the start of a line, so "a (95%) confidence interval" doesn't.
+- **Students get a numbered answer cell.** When a question shows a breakdown and its answer is written (a markdown answer cell), the students' notebook has the question's labels in that cell, one per line (`1.`, `2.`, or `(a)`, `(b)`…), so they answer each part in its place. This happens when you upload or release the notebook, whatever your `##Ans` cell holds; code answers are left as they are.
+- **Marks per part.** When the rubric has two or more parts, the grader gives marks for each part and says where in the answer it found it ("the paragraph under (c)", "not answered"). It matches the student's work to the parts by what it says, not by the student's labels, so an answer to part 2 written under "(c)" still counts for part 2. Students see the breakdown with their grade (*1. 0.8 / 0.8 · 2. 1.8 / 2.8*), and staff see it on the submission. Under *Change the marks* you can change a part's marks (the question's marks become the sum of the parts) or only the total, which drops the breakdown. If the grader's part marks don't add up to its total, its total stands and no breakdown is shown.
 - The grader sees only the parts. Text before the first part is ignored, and so is solution code in a code cell before the rubric. So put the facts the grader needs **inside** the parts: the key result, the expected numbers, the accepted alternatives.
 - Without any `##<percent>%` parts, the whole answer region is the rubric, worth 100%.
 
@@ -449,21 +470,24 @@ import numpy …                 ┘
 (figures, setup code …)        ┘
 ##Ans + rubric                 ┐  answer 1: removed; students get an empty
 (solution cells …)             ┘  ##Ans cell here (or your starter code)
-##End                          ┐  optional: ends answer 1 early; the cells
-Part 2 introduction …          ┘  after it are shown to students
+##End  (or ##Note …)           ┐  optional: ends answer 1 early; the cells
+Part 2 introduction …          ┘  after it are shown to students, and are
+                                  the tutor's background for question 2
 **Q2 (6)** question text       ┐  question 2 …
 …
 ```
 
 - A question's region runs from its heading to its `##Ans`. Put any setup cells a question needs (data loading, a plot, a helper function) **after the heading and before `##Ans`**. Students see and run them, but can't edit them.
-- An answer region runs from `##Ans` to the **next question heading**, or to an `##End` cell. Everything in it is removed from the students' notebook, except code cells with starter code.
+- An answer region runs from `##Ans` to the **next question heading**, or to an `##End` or `##Note` cell. Everything in it is removed from the students' notebook, except code cells with starter code.
 - Students get the answer region's first cell back, emptied to its `##Ans` line: a code cell when your answer started with a code cell, otherwise a markdown cell. They can add more cells below it, and those count as part of their answer.
 
 ### 5.3 What *Check* warns about
 
 | Warning | What it means | Do this |
 |---|---|---|
-| *Q1: 2 cell(s) after its rubric … are hidden from students* | Markdown or code cells follow the rubric inside an answer. If they are a model answer or solution notes, that's fine. If they introduce the next question or close the notebook, students won't see them | Put an `##End` cell before them |
+| *Q1: 2 cell(s) after its rubric … are hidden from students* (or *… in its answer*) | Cells inside an answer that look meant for students: anything after the rubric, a markdown cell with a heading, or long prose after a code answer. If they are a model answer or solution notes, that's fine. If they teach, introduce the next question or close the notebook, students won't see them | Start the first with `##Note`, or put an `##End` cell before them |
+| *Q1: the question shows 20%, 70%, but the rubric has 20%, 60%, 20%* | The breakdown students see differs from the one marks are given by | Make the question and the rubric's parts agree (same order) |
+| *Q1: the question shows a breakdown …, but the rubric has no parts* | The question promises parts; the answer is marked as a whole | Add `##20% …` parts to the rubric |
 | *The cell "…" has ##Ans but follows no question* | An `##Ans` cell outside any answer region, so students would see it | Put it straight after a question, or remove `##Ans` |
 | *A cell holds only the heading **Q2…*** | The question text must follow the heading in the same cell | Add the text on the next line |
 | *Q2: the marks are outside the bold* | `**Q2** (3)` counts as 10 marks | Write `**Q2 (3)**` |
@@ -560,6 +584,35 @@ Students see *Project step · M3* on the question, with the milestone's descript
 The project's **Project** tab shows the **milestone trail**: one row per student, one column per milestone, with their marks (or *Submitted*, *Not yet*, *Missed*), and the commit their repository pointed to when they submitted the lab, linked to GitHub. Two students with the same commit are flagged. Students see their own trail on the project's page. Write each milestone so it can be started even if the previous one went badly, or put a reference version of the previous milestone in *Materials* once its lab closes.
 
 ---
+
+### 8.2 Giving students files during the term (handouts)
+
+A project usually needs more than its brief: instructions for the next milestone, skeleton code to fill in, a course library, small data sets. If your course has GitHub repositories (§3.2), give these out as **handouts**:
+
+1. In the instructor repository, put files for students under `handouts/`, laid out as they should appear in a student's repository: `handouts/project/m2/calibration.py` arrives as `project/m2/calibration.py`. Keep solutions and marking notes anywhere else; only `handouts/` is ever given out. Push.
+2. In the console, **Course → Handouts → New handout**: a name, and the paths it covers (`project/README.md`, `project/m2`). Optionally, which files students are meant to change (code and notebooks unless you say otherwise) and which are always replaced (a course library such as `project/cp260kit/*`).
+3. **Preview release**: the files, their sizes and kinds, and warnings about names like *solution* or notebooks that still contain `##Ans`. Then **Release to students**. Kriyadhya commits the files into every student's repository and the starter, and posts an announcement telling students to run `git pull`.
+4. **Or let it go out by itself:** in the handout, choose a project milestone under *When it goes out*, and give the milestone an *Opens* date on the project's form. When that time comes (and the project is published), Kriyadhya releases the handout, within 15 minutes. If the preview would have warned you, it doesn't go out; the *Handouts* tab says why, and you release it by hand.
+5. When you change the files later, push, then **Preview update** and release again. The *Handouts* tab marks a released handout *changed since* when its files have changed. Nothing reaches students until you do. *Release other files now* gives out any paths without making a handout.
+
+Students' work is safe. A file students are meant to change is left alone once they have changed it; your new version arrives beside it as `name.new`. A file that is always replaced keeps the student's own change as `name.mine`. A student who joins later gets everything released so far, from the starter. Each release has a report: who was updated, who got a `.new`, and any failures to retry.
+
+**Labs arrive in repositories too.** When you publish a lab, Kriyadhya commits its student notebook (no solutions, as students download it) to `labs/<lab id>.ipynb` in every student's repository and the starter, within 15 minutes, or when the lab opens if it has an open date. Re-uploading a published lab sends the new version: a student who has started keeps their notebook and gets the new one beside it as `<lab id>.ipynb.new`, with an announcement. *Labs in repositories* on the *Handouts* tab shows where each lab stands, and **Send now** sends it at once. The download on the course page stays. If your starter is public, its lab notebooks are public too.
+
+**Large data sets.** Videos, scans and data sets don't belong in git (GitHub refuses files over 100 MB, and every student's repository would carry a copy). Instead:
+
+1. Store the files on **Course → Handouts → Data files** (up to 2 GB each from the browser), or from a terminal with `python -m aita data upload --server https://kriyadhya.ai --course <course handle> FILE...` (up to 5 GB each). A file already stored isn't sent again.
+2. Name them in a **data list** under `handouts/`: a file called `<anything>.data.yaml`, or any `.yaml` in `handouts/data/`:
+   ```yaml
+   into: data              # the folder in students' repositories (optional; data is the default)
+   files:
+     - name: m2/checkerboard.mp4         # the stored file with this file name
+     - name: m2/scan.ply
+       source: drive:1AbC...             # or a file in Drive the course can read (a link works too), up to 512 MB
+   ```
+3. Release the handout that includes the list as usual. The preview shows each file and says if one isn't stored yet. Students get a copy of the list with each file's size and SHA-256, and the announcement tells them to run `aita.data.pull()` (or `python -m aita data pull`). It downloads into `data/`, skips files already there, and checks every file.
+
+Students can download a file only after a release names it. To change a data set, store the new file under the same name and release again; students who pull get the new one. Data files count against the course's storage once, however many students download them. Small files (under about 10 MB) can simply go in `handouts/` like any other file.
 
 ## 9. After students submit
 
